@@ -3,172 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chirag Rathi — Student Developer & Automation Builder</title>
-  <meta name="description" content="Portfolio of Chirag Rathi — Class 10 student, Python developer, and AI automation builder." />
+  <title>Chirag Rathi — Student Developer &amp; Automation Builder</title>
+  <meta name="description" content="Genuine portfolio of Chirag Rathi — Class 10 student from Maharashtra building Python automations, self-hosted Ollama workflows, and lightweight web apps." />
+  <meta property="og:title" content="Chirag Rathi — Student Developer &amp; Automation Builder" />
+  <meta property="og:description" content="Python, 24/7 VPS automation pipelines, self-hosted Ollama models, and open-source tools." />
+  <meta property="og:url" content="https://chiragrathi.is-a.dev" />
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #12161f;
-      --border: #1f2633;
-      --text: #e6edf3;
-      --muted: #8b949e;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #16161b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
       --green: #34d399;
+      --purple: #a78bfa;
+      --amber: #fbbf24;
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 65%),
+        radial-gradient(circle at 88% 20%, rgba(167, 139, 250, 0.07), transparent 40%);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 28px 20px 72px;
     }
 
-    header {
+    /* Sticky Floating Pill Nav */
+    nav {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+      padding: 10px 18px;
+      background: rgba(17, 17, 20, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.87rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Bento Grid Base */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
       gap: 16px;
       margin-bottom: 48px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 36px;
     }
 
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.2s ease, background 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.08), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    /* Hero Elements */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      width: fit-content;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
+      background: rgba(52, 211, 153, 0.09);
+      color: var(--green);
+      font-size: 12.5px;
       font-weight: 500;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      margin-bottom: 18px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-size: clamp(2.3rem, 5.5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       color: var(--muted);
-      max-width: 680px;
+      max-width: 600px;
+      margin-bottom: 24px;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 8px;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text);
-      transition: border-color 0.2s, transform 0.15s;
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
-
     .btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
     }
-
     .btn.primary {
-      background: var(--accent);
-      color: #04121b;
-      border-color: var(--accent);
+      background: #f4f4f5;
+      color: #09090b;
+      border-color: #f4f4f5;
       font-weight: 600;
     }
-
-    section { margin-bottom: 48px; }
-
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 18px;
-      letter-spacing: -0.01em;
+    .btn.primary:hover {
+      background: #e4e4e7;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+    /* Quick Stats Card */
+    .quick-stats {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.2s;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+    .stat-val { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 8px 0 18px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-meta {
+      font-size: 0.84rem;
+      color: var(--dim);
     }
 
-    .card:hover { border-color: #303a4d; }
+    /* Tags / Pills */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .pill.green {
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.22);
+    }
+    .pill.purple {
+      background: rgba(167, 139, 250, 0.1);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.22);
+    }
+    .pill.amber {
+      background: rgba(251, 191, 36, 0.1);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.22);
+    }
 
     .card h3 {
-      font-size: 1.05rem;
-      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 650;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
     }
-
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--muted);
-      flex: 1;
     }
 
-    .card a {
+    /* Workflow Flow Chips */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .step {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+    }
+    .arrow {
+      color: var(--dim);
+      font-size: 12px;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 14px;
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 500;
     }
+    .card-link:hover { text-decoration: underline; }
 
+    /* Tech Stack Grid */
+    .stack-group h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
+    }
+    .tag {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: #d4d4d8;
     }
 
-    .tag {
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--surface);
+    /* Interactive Terminal */
+    .terminal {
+      background: #0b0b0e;
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
-      color: var(--muted);
+      margin-bottom: 48px;
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      background: #141418;
+      border-bottom: 1px solid var(--border);
+      color: var(--dim);
+      font-size: 12px;
+    }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-red { background: #ef4444; }
+    .t-yellow { background: #f59e0b; }
+    .t-green { background: #22c55e; }
+    .term-body {
+      padding: 16px;
+      min-height: 145px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .term-line { white-space: pre-wrap; word-break: break-word; color: #d4d4d8; }
+    .term-cmd { color: var(--green); }
+    .term-accent { color: var(--accent); }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: #0e0e12;
+    }
+    .term-prompt { color: var(--accent); white-space: nowrap; }
+    #term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
     }
 
     footer {
@@ -177,81 +402,220 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--dim);
     }
-
     footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="badge"><span class="dot"></span> Building in public • Open to learning &amp; collabs</div>
-      <h1>Chirag Rathi</h1>
-      <p class="subtitle">
-        Student developer from Maharashtra, India — focused on the future of Python, AI automation, and lightweight web apps. I like turning ideas into real tools that run 24/7 in the background.
-      </p>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://youtube.com/@buildwithchirag9?si=QdbBQPkzxlyWRuI9" target="_blank" rel="noopener">YouTube (@buildwithchirag9)</a>
-        <a class="btn" href="https://instagram.com/the.chiragrathi" target="_blank" rel="noopener">Instagram (@the.chiragrathi)</a>
-        <a class="btn" href="mailto:developer9301@gmail.com">Email</a>
+    <nav>
+      <a class="brand" href="#">chirag<span>.is-a.dev</span></a>
+      <div class="nav-links">
+        <a href="#automations">Automations</a>
+        <a href="#projects">Projects</a>
+        <a href="#repos">GitHub</a>
+        <a href="#terminal">Terminal</a>
       </div>
-    </header>
+    </nav>
 
-    <section>
-      <h2>Selected Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>MedExplaiN AI</h3>
-          <p>An AI-powered medical document analyzer built to turn complex medical reports into clear, easy-to-understand summaries.</p>
-          <a href="https://github.com/reactionboy415-collab/MedExplaiN" target="_blank" rel="noopener">View on GitHub →</a>
-        </div>
-
-        <div class="card">
-          <h3>file-organizer-cli</h3>
-          <p>A lightweight open-source Python CLI tool that automatically sorts cluttered directories by file type with zero extra bloat.</p>
-          <a href="https://github.com/reactionboy415-collab/file-organizer-cli" target="_blank" rel="noopener">View on GitHub →</a>
-        </div>
-
-        <div class="card">
-          <h3>24/7 Automation Pipelines</h3>
-          <p>Custom Python daemons running on a Linux VPS for automated media rendering (FFmpeg), GitHub workflows, and AI-powered social tools.</p>
-          <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">Explore Repos →</a>
-        </div>
-
-        <div class="card">
-          <h3>Zyvora AI &amp; Scrapeintel</h3>
-          <p>Web app and micro-SaaS prototypes exploring fast, zero-cost deployment architectures on Vercel, Render, and flat-file backends.</p>
-          <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">See More →</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Tech Stack &amp; Focus</h2>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">FastAPI &amp; Flask</span>
-        <span class="tag">HTML / CSS / JS</span>
-        <span class="tag">PHP</span>
-        <span class="tag">FFmpeg &amp; Pillow</span>
-        <span class="tag">Linux VPS</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">AI Automation</span>
-        <span class="tag">Vercel &amp; Supabase</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>About Me</h2>
-      <div class="card">
-        <p style="color: var(--text);">
-          I'm a Class 10 student who enjoys learning by building. Most of my free time goes into Python scripts, open-source contributions, AI voice/video experiments, and sharing tech stuff on <strong>Build With Chirag</strong>. Always looking forward to what's next in software and AI.
+    <!-- HERO BENTO -->
+    <div class="bento">
+      <div class="card span-8">
+        <div class="badge"><span class="dot"></span> Class 10 Student • Building in Public</div>
+        <h1>Chirag Rathi</h1>
+        <p class="subtitle">
+          Student developer from Maharashtra, India. I spend my free time building Python automation pipelines, self-hosting Ollama models on a Linux VPS, and shipping lightweight web &amp; CLI tools.
         </p>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://youtube.com/@buildwithchirag9?si=QdbBQPkzxlyWRuI9" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn" href="https://instagram.com/the.chiragrathi" target="_blank" rel="noopener">Instagram</a>
+          <button class="btn" id="copy-email" type="button">Copy Email</button>
+        </div>
+      </div>
+
+      <div class="card span-4 quick-stats">
+        <div class="stat-row">
+          <span class="stat-label">Public Repos</span>
+          <span class="stat-val" id="stat-repos">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Followers</span>
+          <span class="stat-val" id="stat-followers">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Local LLM</span>
+          <span class="stat-val">Ollama (VPS)</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Runtime</span>
+          <span class="stat-val">24/7 Ubuntu</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOMATIONS & SELF-HOSTED AI -->
+    <section id="automations">
+      <div class="section-head">
+        <h2>Automations &amp; Self-Hosted Workflows</h2>
+        <span class="section-meta">How my background stack actually runs</span>
+      </div>
+      <div class="bento">
+        <div class="card span-6">
+          <div class="card-top">
+            <span class="pill green">Self-Hosted</span>
+            <span class="section-meta">Ubuntu VPS</span>
+          </div>
+          <h3>Ollama Local LLM on VPS</h3>
+          <p>Hosting open-weight Ollama models directly on my Linux VPS so background scripts can run private text tasks, summaries, and routing without paying per-token API fees.</p>
+          <div class="flow">
+            <span class="step">Python Daemon</span><span class="arrow">→</span>
+            <span class="step">Ollama (Local)</span><span class="arrow">→</span>
+            <span class="step">Structured JSON</span>
+          </div>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <span class="pill">Content Engine</span>
+            <span class="section-meta">Automated</span>
+          </div>
+          <h3>YouTube Shorts Pipeline</h3>
+          <p>End-to-end automated Hindi storytelling and tech shorts workflow that turns a topic prompt into a rendered vertical video ready for scheduled publishing.</p>
+          <div class="flow">
+            <span class="step">Script AI</span><span class="arrow">→</span>
+            <span class="step">Voice API</span><span class="arrow">→</span>
+            <span class="step">Video Gen API</span><span class="arrow">→</span>
+            <span class="step">FFmpeg</span><span class="arrow">→</span>
+            <span class="step">YT Upload API</span>
+          </div>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <span class="pill purple">Social Bot</span>
+            <span class="section-meta">Scheduled</span>
+          </div>
+          <h3>Instagram Reels Autopilot</h3>
+          <p>Automated pipeline that picks tracks, analyzes hook segments for synced lyrics, renders minimalist vertical reels, and schedules daily slots automatically.</p>
+          <div class="flow">
+            <span class="step">Audio Fetch</span><span class="arrow">→</span>
+            <span class="step">Lyrics AI</span><span class="arrow">→</span>
+            <span class="step">FFmpeg Render</span><span class="arrow">→</span>
+            <span class="step">IG Schedule API</span>
+          </div>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <span class="pill amber">Dev Ops</span>
+            <span class="section-meta">24/7 Daemons</span>
+          </div>
+          <h3>GitHub &amp; OSS Autopilot</h3>
+          <p>Background Python workers that keep track of open-source issues, maintain repositories, and handle lightweight daily scripts directly from the VPS.</p>
+          <div class="flow">
+            <span class="step">Issue Watcher</span><span class="arrow">→</span>
+            <span class="step">Local Analysis</span><span class="arrow">→</span>
+            <span class="step">GitHub API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <span class="section-meta">Open source &amp; prototypes</span>
+      </div>
+      <div class="bento">
+        <div class="card span-6">
+          <div class="card-top">
+            <h3>MedExplaiN AI</h3>
+            <span class="pill">Hackathon</span>
+          </div>
+          <p>AI-powered medical document analyzer built to turn complex lab reports into clear, easy-to-read summaries.</p>
+          <a class="card-link" href="https://github.com/reactionboy415-collab/MedExplaiN" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <h3>file-organizer-cli</h3>
+            <span class="pill green">Open Source</span>
+          </div>
+          <p>Lightweight modular Python CLI utility that automatically sorts cluttered directories by file type with zero extra bloat.</p>
+          <a class="card-link" href="https://github.com/reactionboy415-collab/file-organizer-cli" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <h3>ReelsScope, Zyvora &amp; Scrapeintel</h3>
+            <span class="pill purple">Micro-SaaS</span>
+          </div>
+          <p>Fast web app and scraping API prototypes built on minimal single-file and flat-file architectures hosted on Vercel &amp; free tiers.</p>
+          <a class="card-link" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">Explore Repos →</a>
+        </div>
+
+        <div class="card span-6">
+          <div class="card-top">
+            <h3>Tech Stack</h3>
+            <span class="pill">Daily Drivers</span>
+          </div>
+          <div class="stack-group" style="margin-top: 6px;">
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Ollama</span>
+              <span class="tag">FastAPI &amp; Flask</span>
+              <span class="tag">FFmpeg &amp; Pillow</span>
+              <span class="tag">Ubuntu VPS</span>
+              <span class="tag">HTML / CSS / JS</span>
+              <span class="tag">PHP</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GITHUB REPOS -->
+    <section id="repos">
+      <div class="section-head">
+        <h2>Latest GitHub Activity</h2>
+        <span class="section-meta" id="repos-status">Syncing live…</span>
+      </div>
+      <div class="bento" id="live-repos"></div>
+    </section>
+
+    <!-- INTERACTIVE TERMINAL -->
+    <section id="terminal">
+      <div class="section-head">
+        <h2>Interactive Shell</h2>
+        <span class="section-meta">Type <code>help</code> to explore</span>
+      </div>
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span>chirag@is-a-dev:~</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-line">Welcome to <span class="term-accent">chiragrathi.is-a.dev</span>. Type <span class="term-cmd">help</span> for commands.</div>
+        </div>
+        <div class="term-input-row">
+          <span class="term-prompt">guest@chirag:~$</span>
+          <input id="term-input" type="text" placeholder="whoami, automations, ollama, projects, clear..." autocomplete="off" />
+        </div>
       </div>
     </section>
 
@@ -260,5 +624,98 @@
       <a href="mailto:developer9301@gmail.com">developer9301@gmail.com</a>
     </footer>
   </div>
+
+  <script>
+    const GH_USER = "reactionboy415-collab";
+
+    // Subtle mouse-follow spotlight on Bento cards
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Copy email
+    document.getElementById("copy-email").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText("developer9301@gmail.com");
+        e.target.textContent = "Copied!";
+        setTimeout(() => (e.target.textContent = "Copy Email"), 1800);
+      } catch {
+        e.target.textContent = "developer9301@gmail.com";
+      }
+    });
+
+    // Live GitHub API
+    async function loadGitHub() {
+      const reposEl = document.getElementById("live-repos");
+      const statusEl = document.getElementById("repos-status");
+      try {
+        const [userRes, repoRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${GH_USER}`),
+          fetch(`https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=4`)
+        ]);
+        if (userRes.ok) {
+          const user = await userRes.json();
+          document.getElementById("stat-repos").textContent = user.public_repos ?? "—";
+          document.getElementById("stat-followers").textContent = user.followers ?? "—";
+        }
+        if (repoRes.ok) {
+          const repos = await repoRes.json();
+          statusEl.textContent = "Live from GitHub API";
+          reposEl.innerHTML = repos.map(r => `
+            <div class="card span-6">
+              <div class="card-top">
+                <h3>${r.name}</h3>
+                <span class="pill">${r.language || "Repo"}</span>
+              </div>
+              <p>${r.description || "Open-source project by Chirag Rathi."}</p>
+              <a class="card-link" href="${r.html_url}" target="_blank" rel="noopener">View Repo → ${r.stargazers_count ? ` (★ ${r.stargazers_count})` : ""}</a>
+            </div>
+          `).join("");
+        } else {
+          statusEl.textContent = "Rate-limited — check GitHub directly";
+        }
+      } catch {
+        statusEl.textContent = "Offline fallback";
+      }
+    }
+    loadGitHub();
+
+    // Terminal
+    const termBody = document.getElementById("term-body");
+    const termInput = document.getElementById("term-input");
+    const commands = {
+      help: "Commands: whoami, automations, ollama, projects, socials, clear",
+      whoami: "Chirag Rathi — Class 10 student from Maharashtra, India. Building Python automations & lightweight web apps.",
+      automations: "1) YT Shorts Pipeline (Script -> Voice API -> Video Gen API -> FFmpeg)  2) IG Reels Autopilot  3) GitHub & OSS Watcher",
+      ollama: "Self-hosted Ollama running on Ubuntu VPS for private local LLM inference & background script routing.",
+      projects: "MedExplaiN AI, file-organizer-cli, ReelsScope, Zyvora AI, Scrapeintel",
+      socials: "GitHub: github.com/reactionboy415-collab | YT: @buildwithchirag9 | IG: @the.chiragrathi | developer9301@gmail.com"
+    };
+
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const raw = termInput.value.trim();
+      const cmd = raw.toLowerCase();
+      termInput.value = "";
+      if (!cmd) return;
+
+      const line = document.createElement("div");
+      line.className = "term-line";
+      line.innerHTML = `<span class="term-accent">guest@chirag:~$</span> <span class="term-cmd">${raw}</span>`;
+      termBody.appendChild(line);
+
+      if (cmd === "clear") { termBody.innerHTML = ""; return; }
+
+      const out = document.createElement("div");
+      out.className = "term-line";
+      out.textContent = commands[cmd] || `Command not found: ${cmd}. Type 'help'.`;
+      termBody.appendChild(out);
+      termBody.scrollTop = termBody.scrollHeight;
+    });
+  </script>
 </body>
 </html>

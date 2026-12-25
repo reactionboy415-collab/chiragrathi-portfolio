@@ -433,11 +433,11 @@
 <body>
   <div class="container">
     <nav>
-      <a class="brand" href="#">chirag<span>.is-a.dev</span></a>
+      <a class="brand" href="#">chiragrathi<span>.is-a.dev</span></a>
       <div class="nav-links">
         <a href="#automations">Automations</a>
+        <a href="#channels">Channels</a>
         <a href="#projects">Projects</a>
-        <a href="#repos">GitHub</a>
         <a href="#terminal">Terminal</a>
       </div>
     </nav>
@@ -547,6 +547,45 @@
       </div>
     </section>
 
+    <!-- AUTOMATED CHANNELS TO REVIEW -->
+    <section id="channels">
+      <div class="section-head">
+        <h2>Automated Channels</h2>
+        <span class="section-meta">Live outputs powered by my pipelines</span>
+      </div>
+      <div class="bento">
+        <div class="card span-4">
+          <div class="card-top">
+            <span class="pill">YouTube Shorts</span>
+            <span class="section-meta">Automated</span>
+          </div>
+          <h3>Vyron</h3>
+          <p>Automated vertical shorts channel running on scheduled 24/7 VPS rendering and upload workflows.</p>
+          <a class="card-link" href="https://youtube.com/@vyron-x6z?si=7awdd5CFWY96ocE5" target="_blank" rel="noopener">Review Channel →</a>
+        </div>
+
+        <div class="card span-4">
+          <div class="card-top">
+            <span class="pill purple">Storytelling</span>
+            <span class="section-meta">Automated</span>
+          </div>
+          <h3>KissaVault</h3>
+          <p>Automated Hindi storytelling YouTube Shorts channel powered by scripting, voiceover, and FFmpeg daemons.</p>
+          <a class="card-link" href="https://www.youtube.com/@KissaVault-h9q" target="_blank" rel="noopener">Review Channel →</a>
+        </div>
+
+        <div class="card span-4">
+          <div class="card-top">
+            <span class="pill green">EdTech / AI</span>
+            <span class="section-meta">Automated</span>
+          </div>
+          <h3>SnapStudy With AI</h3>
+          <p>AI-assisted educational Shorts channel turning study concepts into quick, easy-to-digest videos.</p>
+          <a class="card-link" href="https://www.youtube.com/@snapstudy-with-ai" target="_blank" rel="noopener">Review Channel →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- SELECTED PROJECTS -->
     <section id="projects">
       <div class="section-head">
@@ -609,16 +648,17 @@
       <div class="bento" id="live-repos"></div>
     </section>
 
-    <!-- INTERACTIVE TERMINAL + AI CHAT -->
+    <!-- INTERACTIVE TERMINAL -->
     <section id="terminal">
       <div class="section-head">
         <h2>Interactive Shell</h2>
-        <span class="section-meta">Built-in commands + live AI chat</span>
+        <span class="section-meta">Fast local CLI • Type <code>help</code> to explore</span>
       </div>
       <div class="term-chips">
         <button class="chip" data-cmd="help" type="button">help</button>
         <button class="chip" data-cmd="whoami" type="button">whoami</button>
         <button class="chip" data-cmd="automations" type="button">automations</button>
+        <button class="chip" data-cmd="channels" type="button">channels</button>
         <button class="chip" data-cmd="ollama" type="button">ollama</button>
         <button class="chip" data-cmd="projects" type="button">projects</button>
         <button class="chip" data-cmd="socials" type="button">socials</button>
@@ -630,16 +670,16 @@
             <span class="t-dot t-red"></span>
             <span class="t-dot t-yellow"></span>
             <span class="t-dot t-green"></span>
-            <span style="margin-left: 6px;">chirag@is-a-dev:~</span>
+            <span style="margin-left: 6px;">chiragrathi@is-a-dev:~</span>
           </div>
-          <span>AI Connected</span>
+          <span>Local Shell</span>
         </div>
         <div class="term-body" id="term-body">
-          <div class="term-line">Welcome to <span class="term-accent">chiragrathi.is-a.dev</span>. Type <span class="term-cmd">help</span> for commands, or ask any question to chat with AI.</div>
+          <div class="term-line">Welcome to <span class="term-accent">chiragrathi.is-a.dev</span>. Type <span class="term-cmd">help</span> or tap a chip above to explore.</div>
         </div>
         <div class="term-input-row">
-          <span class="term-prompt">guest@chirag:~$</span>
-          <input id="term-input" type="text" placeholder="Type a command or ask AI anything..." autocomplete="off" />
+          <span class="term-prompt">guest@chiragrathi:~$</span>
+          <input id="term-input" type="text" placeholder="help, whoami, automations, channels, ollama..." autocomplete="off" />
         </div>
       </div>
     </section>
@@ -709,23 +749,19 @@
     }
     loadGitHub();
 
-    // Interactive Terminal + AI API Integration
+    // Interactive Local Shell
     const termBody = document.getElementById("term-body");
     const termInput = document.getElementById("term-input");
 
-    const AI_API_URL = "https://api.kraya-ai.com/api/demo/ai-chat/generate-reply";
-    const AI_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5YzI2MmY4YS03Y2Q4LTQ3NDMtYTkyMy1hMzAxNjcwNmFhZWYiLCJqdGkiOiI2MWVmMWRhMjZiNjYzNzFjYjUxNWQ3ZjIyNzYxYTk2ZjBhZDIxZTI3NWUwMWI2OTc0OWNiZTA2ZTMxYzAyMTE3MTRlNDFiNWIzODIwOWVmNCIsImlhdCI6MTc5NzA3MTc5NC4zODE1NTYsIm5iZiI6MTc5NzA3MTc5NC4zODE1NTgsImV4cCI6MTgxMjYyMzc5NC4zNzQ4MzgsInN1YiI6IjExMDI4Iiwic2NvcGVzIjpbXX0.ZtMClUvfwouoASqNavaeZngSnifbnmKy7IIwtRnlOhvqJhyKf5yXcDwokbUKQZn2i8lj6_frzjRBQ8iYMtePy4CusFTuwRUeBjMgzUDWKGGzSfA5aUtlyv0bKFxloWR_PRtGrSeM6X_MA6iGRH6tYV7hV8nY2od5XLuctynxmDrrlGn1cY5FYK19q6ql87p5l_KK8XwFsfOh3FkEt8oXmmjFQj7NzPqeG1hRSBv-jdwzIZf2ikZXYpZay8_p7_3YkQEAiBlV3jvy-6Tp0qc4Ce63gcDEwRRV-2bcKFAz9ruvRZBih59UjRxRmlt4giotebYArl_-TzwjKd4V80KNP75ydoM15zTqGmyi-DZJxM83RuJc21f_YsvqNqxnrpsNuqnBr0fBM2e3omHRZeXsp4UXjHAUpGtmgH0Gt3dEh76vneDVwQevsmE-HeydHsqESdIAmZfhQ1zWXy7fbZ3kSocShQgt9dJvckJi-eAqZ0nPY--fs9nSFzOTScp66og9NwjNfCPV9wC8mc8KM4d11DfcASEbL001Qfuw5-XdBobEhmiOI99Mh0dm7o4N2R0VTingJxoxxcucUfQ4QPub4zjgLO_cq0qQSMgd4gicL-XyS_PmfIx144bEIEbK9e0BeK3-7d8KCXems9ewO9psCuatNiSKPQSqb1gaWkRgDe0";
-
     const commands = {
-      help: "Commands: whoami, automations, ollama, projects, socials, clear  |  Or type any question to ask AI directly!",
-      whoami: "Chirag Rathi — Class 10 student from Maharashtra, India. Building Python automations & lightweight web apps.",
+      help: "Commands: whoami, automations, channels, ollama, projects, socials, clear",
+      whoami: "Chirag Rathi — Class 10 student from Maharashtra, India. Building Python automations, self-hosted Ollama workflows & lightweight web apps.",
       automations: "1) YT Shorts Pipeline (Script -> Voice API -> Video Gen API -> FFmpeg)  2) IG Reels Autopilot  3) GitHub & OSS Watcher",
+      channels: "1) Vyron: youtube.com/@vyron-x6z  2) KissaVault: youtube.com/@KissaVault-h9q  3) SnapStudy With AI: youtube.com/@snapstudy-with-ai",
       ollama: "Self-hosted Ollama running on Ubuntu VPS for private local LLM inference & background script routing.",
       projects: "MedExplaiN AI, file-organizer-cli, ReelsScope, Zyvora AI, Scrapeintel",
       socials: "GitHub: github.com/reactionboy415-collab | YT: @buildwithchirag9 | IG: @the.chiragrathi | developer9301@gmail.com"
     };
-
-    const chatHistory = [];
 
     function appendLine(text, isHtml = false) {
       const div = document.createElement("div");
@@ -734,61 +770,22 @@
       else div.textContent = text;
       termBody.appendChild(div);
       termBody.scrollTop = termBody.scrollHeight;
-      return div;
-    }
-
-    async function askAI(message) {
-      const loadingEl = appendLine("thinking...");
-      chatHistory.push({ from: "other", message, timestamp: Date.now() });
-
-      try {
-        const res = await fetch(AI_API_URL, {
-          method: "POST",
-          headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${AI_TOKEN}`
-          },
-          body: JSON.stringify({
-            org_slug: "fuckyjd",
-            chat: chatHistory.slice(-6),
-            lead: {
-              name: "Portfolio Visitor",
-              pipeline_id: 10664,
-              stage_id: 165060,
-              notes: "",
-              attributes: { Course: "" }
-            },
-            channel: ""
-          })
-        });
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const reply = data.reply || data.summary_text || "No reply received.";
-        loadingEl.textContent = `AI > ${reply}`;
-      } catch (err) {
-        loadingEl.textContent = `AI request failed (${err.message}). If blocked by CORS, proxy this endpoint via your VPS.`;
-      }
     }
 
     function runCommand(raw) {
       const cmd = raw.toLowerCase();
-      appendLine(`<span class="term-accent">guest@chirag:~$</span> <span class="term-cmd">${raw}</span>`, true);
+      appendLine(`<span class="term-accent">guest@chiragrathi:~$</span> <span class="term-cmd">${raw}</span>`, true);
 
       if (cmd === "clear") {
         termBody.innerHTML = "";
-        chatHistory.length = 0;
         return;
       }
 
       if (commands[cmd]) {
         appendLine(commands[cmd]);
-        return;
+      } else {
+        appendLine(`Command not found: ${cmd}. Type 'help' to see available commands.`);
       }
-
-      const question = cmd.startsWith("ask ") ? raw.slice(4).trim() : raw;
-      if (question) askAI(question);
     }
 
     termInput.addEventListener("keydown", (e) => {

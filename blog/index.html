@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,131 +7,584 @@
   <meta name="description" content="Technical notes, Python automation guides, self-hosted Ollama VPS setups, and building projects in public by Chirag Rathi." />
   <link rel="canonical" href="https://chiragrathi.is-a.dev/blog/" />
 
+  <meta property="og:title" content="Blog — Chirag Rathi" />
+  <meta property="og:description" content="Notes on Python automations, Linux VPS AI setups, and open-source tools." />
+  <meta property="og:url" content="https://chiragrathi.is-a.dev/blog/" />
+  <meta property="og:type" content="website" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    // Apply saved theme immediately to prevent flash
+    (function () {
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
 
   <style>
     :root {
-      --bg: #07080a;
-      --surface: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 255, 255, 0.065);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --radius: 16px;
+      --bg: #efeee9;
+      --surface: #f7f6f2;
+      --surface-elevated: #ffffff;
+      --ink: #0f0f0f;
+      --ink-muted: #5a5955;
+      --border: rgba(15, 15, 15, 0.14);
+      --border-strong: rgba(15, 15, 15, 0.28);
+      --red: #df4a34;
+      --red-soft: rgba(223, 74, 52, 0.1);
+      --nav-bg: rgba(247, 246, 242, 0.88);
+      --pill-active-bg: #0f0f0f;
+      --pill-active-ink: #f7f6f2;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background-color: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { min-height: 100vh; line-height: 1.6; position: relative; overflow-x: hidden; padding-bottom: 64px; }
-
-    .ambient {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background:
-        radial-gradient(600px circle at 20% 10%, rgba(56, 189, 248, 0.10), transparent 55%),
-        radial-gradient(500px circle at 85% 25%, rgba(99, 102, 241, 0.09), transparent 55%);
+    [data-theme="dark"] {
+      --bg: #0e0e0d;
+      --surface: #161614;
+      --surface-elevated: #1c1c1a;
+      --ink: #f2f1ec;
+      --ink-muted: #9e9c95;
+      --border: rgba(242, 241, 236, 0.14);
+      --border-strong: rgba(242, 241, 236, 0.28);
+      --red: #eb5b45;
+      --red-soft: rgba(235, 91, 69, 0.14);
+      --nav-bg: rgba(22, 22, 20, 0.86);
+      --pill-active-bg: #f2f1ec;
+      --pill-active-ink: #0e0e0d;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    .nav-wrap { position: sticky; top: 16px; z-index: 50; display: flex; justify-content: center; padding: 0 16px; margin-bottom: 48px; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 72px;
+      position: relative;
+    }
+
+    /* Subtle central editorial stripe behind hero */
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(260px, 34vw);
+      height: 360px;
+      background: var(--red);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Floating Pill Navbar (matching main site) */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 0 20px;
+      margin-bottom: 24px;
+    }
+
     nav {
-      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
-      background: rgba(14, 16, 21, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px 8px 18px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
     }
-    .nav-brand { font-weight: 600; font-size: 0.875rem; color: var(--text); text-decoration: none; padding: 6px 14px; border-radius: 999px; }
-    .nav-divider { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
-    .nav-link { font-size: 0.85rem; color: var(--muted); text-decoration: none; padding: 6px 14px; border-radius: 999px; transition: all 0.2s ease; }
-    .nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
-    .nav-link.active { color: var(--text); background: rgba(255, 255, 255, 0.1); }
 
-    header { margin-bottom: 36px; }
-    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; display: inline-block; }
-    h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 14px; }
-    .subtitle { font-size: 1.05rem; color: var(--muted); max-width: 600px; }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
 
-    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-    .search-box { position: relative; flex: 1 1 280px; max-width: 360px; }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px var(--red-soft);
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-elevated);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--pill-active-bg);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      opacity: 0.75;
+      border: 1px solid currentColor;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .hero-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .hero-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .hero-title-wrap {
+      text-align: center;
+      margin: 12px 0 28px;
+      user-select: none;
+    }
+
+    .hero-title {
+      display: inline-block;
+      font-size: clamp(3.6rem, 11vw, 7.6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      color: var(--ink);
+      transform: rotate(-2.5deg);
+      position: relative;
+    }
+
+    .hero-title::after {
+      content: "BLOG";
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink);
+      transform: translate(10px, 6px);
+      z-index: -1;
+      opacity: 0.85;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .time-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      font-weight: 500;
+    }
+
+    /* Crosshair markers */
+    .cross {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .cross.tl { top: 6px; left: 0; }
+    .cross.tr { top: 6px; right: 0; }
+    .cross.bl { bottom: 6px; left: 0; }
+    .cross.br { bottom: 6px; right: 0; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
     .search-box input {
-      width: 100%; padding: 9px 16px; font-family: inherit; font-size: 0.88rem; color: var(--text);
-      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; outline: none; transition: border-color 0.2s ease;
+      width: 100%;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-box input::placeholder { color: #6b7280; }
-    .search-box input:focus { border-color: rgba(56, 189, 248, 0.5); }
 
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .search-box input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-soft);
+    }
+
+    .post-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* Blog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
     .card {
-      display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: inherit;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { transform: translateY(-3px); background: var(--surface-hover); border-color: var(--border-hover); }
 
-    .card-meta { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); margin-bottom: 12px; }
-    .tag { padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
-    .card h2 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 10px; }
-    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
-    .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 500; color: var(--accent); }
-    .slug { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 400; }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: var(--shadow);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card:hover .card-footer .read-cta {
+      color: var(--red);
+    }
+
+    .slug {
+      color: var(--ink-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 400;
+    }
 
     .status-box {
-      grid-column: span 2; text-align: center; padding: 48px 24px; color: var(--muted);
-      border: 1px dashed var(--border); border-radius: var(--radius); font-size: 0.94rem;
+      grid-column: span 2;
+      text-align: center;
+      padding: 56px 24px;
+      color: var(--ink-muted);
+      background: var(--surface-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
     }
 
-    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.84rem; color: var(--muted); }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      .status-box { grid-column: span 1; }
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--red);
+    }
+
+    @media (max-width: 780px) {
+      .nav-center {
+        display: none;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .status-box {
+        grid-column: span 1;
+      }
+      .hero-stripe {
+        height: 290px;
+      }
+      .hero-meta-row {
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="ambient"></div>
+  <div class="hero-stripe" aria-hidden="true"></div>
 
   <div class="nav-wrap">
     <nav aria-label="Primary Navigation">
-      <a href="/" class="nav-brand">Chirag Rathi</a>
-      <div class="nav-divider"></div>
-      <a href="/" class="nav-link">Home</a>
-      <a href="/blog/" class="nav-link active">Blog</a>
-      <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      <a href="/" class="nav-brand">
+        <span class="status-dot"></span>
+        CHIRAG RATHI
+      </a>
+
+      <div class="nav-center">
+        <a href="/#automations" class="nav-link">Automations</a>
+        <a href="/#channels" class="nav-link">Channels</a>
+        <a href="/#projects" class="nav-link">Projects</a>
+        <a href="/blog/" class="nav-link active">Blog</a>
+        <a href="/#shell" class="nav-link">Shell</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="jump-btn" id="focusSearchBtn" type="button">
+          Search <span class="kbd">Ctrl K</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <main class="container">
-    <header>
-      <span class="eyebrow">// Auto-Synced from /blog</span>
-      <h1>Blog</h1>
-      <p class="subtitle">
-        Notes on self-hosting Ollama on Linux VPS, Python automations, MedExplaiN AI, and open-source tools.
-      </p>
+    <header class="hero">
+      <span class="cross tl">+</span>
+      <span class="cross tr">+</span>
+      <span class="cross bl">+</span>
+      <span class="cross br">+</span>
+
+      <div class="hero-top">
+        <div class="hero-label">NOTES &amp;<br />BUILD LOGS</div>
+        <div class="hero-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-title">BLOG</h1>
+      </div>
+
+      <div class="hero-meta-row">
+        <span>CHIRAG RATHI</span>
+        <span class="time-pill" id="liveClock">--:-- IST • MH, INDIA</span>
+        <span>STUDENT DEVELOPER &amp; AUTOMATION BUILDER</span>
+      </div>
     </header>
 
-    <section class="controls">
+    <section class="controls" aria-label="Search articles">
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Search articles..." aria-label="Search blog posts" />
       </div>
-      <span id="postCount" class="slug">Loading posts...</span>
+      <span class="post-count" id="postCount">Loading posts...</span>
     </section>
 
     <section class="grid" id="blogGrid">
-      <div class="status-box" id="statusBox">Fetching latest posts from GitHub...</div>
+      <div class="status-box" id="statusBox">Loading articles...</div>
     </section>
 
     <footer>
       <span>© 2026 Chirag Rathi</span>
       <div>
-        <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
+        <a href="/">Home</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
       </div>
     </footer>
   </main>
@@ -145,14 +598,66 @@
     const blogGrid = document.getElementById("blogGrid");
     const postCount = document.getElementById("postCount");
     const searchInput = document.getElementById("searchInput");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const focusSearchBtn = document.getElementById("focusSearchBtn");
+    const liveClock = document.getElementById("liveClock");
 
     let allPosts = [];
 
+    // Theme Toggle
+    function updateThemeIcon(theme) {
+      if (theme === "dark") {
+        themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+      } else {
+        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
+    updateThemeIcon(initialTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      updateThemeIcon(next);
+    });
+
+    // Ctrl+K / Search button focus
+    focusSearchBtn.addEventListener("click", () => {
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Live IST Clock
+    function updateClock() {
+      const now = new Date();
+      const istTime = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).toUpperCase();
+      liveClock.textContent = `${istTime} IST • MH, INDIA`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Blog Auto-Loader
     function slugToTitle(filename) {
       return filename
         .replace(/\.html$/i, "")
         .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, char => char.toUpperCase());
+        .replace(/\b\w/g, (char) => char.toUpperCase());
     }
 
     async function fetchPostMeta(file) {
@@ -187,13 +692,13 @@
 
     function renderPosts(posts) {
       if (posts.length === 0) {
-        blogGrid.innerHTML = `<div class="status-box">No blog posts found yet. Add an <code>.html</code> file inside <code>/blog/</code> to see it here!</div>`;
-        postCount.textContent = "0 posts";
+        blogGrid.innerHTML = `<div class="status-box">No articles found yet.</div>`;
+        postCount.textContent = "0 POSTS";
         return;
       }
 
-      postCount.textContent = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
-      blogGrid.innerHTML = posts.map(post => `
+      postCount.textContent = `${posts.length} ${posts.length === 1 ? "POST" : "POSTS"}`;
+      blogGrid.innerHTML = posts.map((post) => `
         <a href="${post.url}" class="card">
           <div>
             <div class="card-meta">
@@ -204,8 +709,8 @@
             <p>${post.description}</p>
           </div>
           <div class="card-footer">
-            <span>Read article →</span>
-            <span class="slug">/${post.name}</span>
+            <span class="read-cta">Read article →</span>
+            <span class="slug">/${post.name.replace(/\.html$/i, "")}</span>
           </div>
         </a>
       `).join("");
@@ -219,24 +724,25 @@
         const files = await res.json();
 
         const htmlFiles = files.filter(
-          f => f.type === "file" && f.name.endsWith(".html") && f.name.toLowerCase() !== "index.html"
+          (f) => f.type === "file" && f.name.endsWith(".html") && f.name.toLowerCase() !== "index.html"
         );
 
         allPosts = await Promise.all(htmlFiles.map(fetchPostMeta));
         allPosts.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
         renderPosts(allPosts);
       } catch (err) {
-        blogGrid.innerHTML = `<div class="status-box">Could not load posts automatically. Check if the repo is public and <code>blog/</code> folder exists.</div>`;
-        postCount.textContent = "Error";
+        blogGrid.innerHTML = `<div class="status-box">Unable to load articles right now. Please try again later.</div>`;
+        postCount.textContent = "UNAVAILABLE";
       }
     }
 
     searchInput.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = allPosts.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
+      const filtered = allPosts.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
       );
       renderPosts(filtered);
     });

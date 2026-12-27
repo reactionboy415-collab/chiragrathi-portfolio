@@ -1,0 +1,8 @@
+# Chirag Rathi
+
+> Student developer & automation builder from Maharashtra, India. Builds Python automation scripts, self-hosted Ollama AI pipelines on Linux VPS, and open-source developer tools.
+
+## Key Pages
+- [Home](https://chiragrathi.is-a.dev/): Portfolio, automations, channels, and projects.
+- [Blog](https://chiragrathi.is-a.dev/blog/): Technical notes and build logs.
+- [GitHub](https://github.com/reactionboy415-collab): Open-source repositories.

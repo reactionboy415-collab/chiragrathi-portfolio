@@ -1,0 +1,41 @@
+name: Auto-Update Sitemap & llms.txt
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'blog/*.html'
+
+permissions:
+  contents: write
+
+jobs:
+  update-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate sitemap.xml
+        run: |
+          BASE="https://chiragrathi.is-a.dev"
+          TODAY=$(date +%Y-%m-%d)
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            echo "  <url><loc>${BASE}/</loc><lastmod>${TODAY}</lastmod><priority>1.0</priority></url>"
+            echo "  <url><loc>${BASE}/blog/</loc><lastmod>${TODAY}</lastmod><priority>0.9</priority></url>"
+            for f in blog/*.html; do
+              [ "$f" = "blog/index.html" ] && continue
+              [ -f "$f" ] || continue
+              echo "  <url><loc>${BASE}/${f}</loc><lastmod>${TODAY}</lastmod><priority>0.8</priority></url>"
+            done
+            echo '</urlset>'
+          } > sitemap.xml
+
+      - name: Commit updated sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "chore: auto-update sitemap.xml"
+          git push

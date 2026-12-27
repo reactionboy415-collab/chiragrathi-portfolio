@@ -3,21 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — Chirag Rathi</title>
-  <meta name="description" content="Technical notes, Python automation guides, self-hosted Ollama VPS setups, and building projects in public by Chirag Rathi." />
+  <title>Blog — Chirag Rathi | Python, AI &amp; Automation Build Logs</title>
+  <meta name="description" content="Technical notes, Python automation guides, self-hosted Ollama Linux VPS setups, YouTube pipeline engineering, and open-source build logs by Chirag Rathi." />
+  <meta name="author" content="Chirag Rathi" />
+  <meta name="keywords" content="Chirag Rathi, Python automation, Ollama VPS, YouTube Shorts automation, FFmpeg, MedExplaiN AI, developer blog, India" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://chiragrathi.is-a.dev/blog/" />
+  <link rel="alternate" type="text/plain" href="https://chiragrathi.is-a.dev/llms.txt" title="LLMs Context" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://chiragrathi.is-a.dev/sitemap.xml" />
 
-  <meta property="og:title" content="Blog — Chirag Rathi" />
-  <meta property="og:description" content="Notes on Python automations, Linux VPS AI setups, and open-source tools." />
+  <!-- Open Graph / Social -->
+  <meta property="og:site_name" content="Chirag Rathi" />
+  <meta property="og:title" content="Blog — Chirag Rathi | Python, AI &amp; Automation" />
+  <meta property="og:description" content="Real build logs on self-hosting Ollama on a Linux VPS, Python automation scripts, and open-source developer tools." />
   <meta property="og:url" content="https://chiragrathi.is-a.dev/blog/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog — Chirag Rathi" />
+  <meta name="twitter:description" content="Notes on Python automations, Linux VPS AI setups, and open-source tools by Chirag Rathi." />
+
+  <!-- Static E-E-A-T + GEO Structured Data -->
+  <script type="application/ld+json" id="base-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://chiragrathi.is-a.dev/#person",
+        "name": "Chirag Rathi",
+        "url": "https://chiragrathi.is-a.dev/",
+        "jobTitle": "Student Developer & Automation Builder",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/reactionboy415-collab",
+          "https://chiragrathi.is-a.dev/"
+        ],
+        "knowsAbout": [
+          "Python",
+          "Ollama",
+          "Linux VPS",
+          "FFmpeg",
+          "YouTube Automation",
+          "FastAPI",
+          "Web Development",
+          "Open Source"
+        ]
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://chiragrathi.is-a.dev/blog/#blog",
+        "name": "Chirag Rathi — Blog",
+        "url": "https://chiragrathi.is-a.dev/blog/",
+        "description": "Technical build logs on Python automation, self-hosted Ollama AI on Linux VPS, and open-source software engineering.",
+        "inLanguage": "en",
+        "author": { "@id": "https://chiragrathi.is-a.dev/#person" },
+        "publisher": { "@id": "https://chiragrathi.is-a.dev/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://chiragrathi.is-a.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://chiragrathi.is-a.dev/blog/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
-    // Apply saved theme immediately to prevent flash
     (function () {
       const saved = localStorage.getItem('theme') || 'light';
       document.documentElement.setAttribute('data-theme', saved);
@@ -58,12 +133,7 @@
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
       background-color: var(--bg);
@@ -71,444 +141,135 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    body { min-height: 100vh; line-height: 1.55; overflow-x: hidden; padding-bottom: 72px; position: relative; }
 
-    body {
-      min-height: 100vh;
-      line-height: 1.55;
-      overflow-x: hidden;
-      padding-bottom: 72px;
-      position: relative;
-    }
-
-    /* Subtle central editorial stripe behind hero */
     .hero-stripe {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(260px, 34vw);
-      height: 360px;
-      background: var(--red);
-      z-index: 0;
-      pointer-events: none;
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: min(260px, 34vw); height: 360px; background: var(--red); z-index: 0; pointer-events: none;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 2;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
 
-    /* Floating Pill Navbar (matching main site) */
-    .nav-wrap {
-      position: sticky;
-      top: 16px;
-      z-index: 50;
-      padding: 0 20px;
-      margin-bottom: 24px;
-    }
-
+    .nav-wrap { position: sticky; top: 16px; z-index: 50; padding: 0 20px; margin-bottom: 24px; }
     nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 10px 8px 18px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      box-shadow: var(--shadow);
+      max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 10px 8px 18px; background: var(--nav-bg);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow);
     }
-
     .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
+      font-weight: 800; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
     }
-
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 0 4px var(--red-soft);
-    }
-
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
     .nav-center {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface-elevated);
+      display: flex; align-items: center; gap: 4px; padding: 4px;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface-elevated);
     }
-
     .nav-link {
-      text-decoration: none;
-      color: var(--ink-muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 999px;
-      transition: all 0.18s ease;
-      white-space: nowrap;
+      text-decoration: none; color: var(--ink-muted); font-size: 0.84rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 999px; transition: all 0.18s ease; white-space: nowrap;
     }
-
-    .nav-link:hover {
-      color: var(--ink);
-    }
-
-    .nav-link.active {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-ink);
-      font-weight: 600;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { background: var(--pill-active-bg); color: var(--pill-active-ink); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--ink); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; transition: all 0.18s ease;
     }
-
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .jump-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--pill-active-bg);
-      background: var(--pill-active-bg);
-      color: var(--pill-active-ink);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--pill-active-bg); background: var(--pill-active-bg); color: var(--pill-active-ink);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
     }
+    .kbd { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; opacity: 0.75; border: 1px solid currentColor; padding: 1px 5px; border-radius: 4px; }
 
-    .kbd {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      opacity: 0.75;
-      border: 1px solid currentColor;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 36px 0 40px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      margin-bottom: 36px;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 18px;
-    }
-
-    .hero-label {
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-    }
-
+    .hero { padding: 36px 0 40px; border-bottom: 1px solid var(--border); position: relative; margin-bottom: 36px; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .hero-label { font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.2; }
     .hero-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: var(--surface-elevated); display: flex; align-items: center; justify-content: center; color: var(--ink);
     }
-
-    .hero-title-wrap {
-      text-align: center;
-      margin: 12px 0 28px;
-      user-select: none;
-    }
-
+    .hero-title-wrap { text-align: center; margin: 12px 0 28px; user-select: none; }
     .hero-title {
-      display: inline-block;
-      font-size: clamp(3.6rem, 11vw, 7.6rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 0.92;
-      color: var(--ink);
-      transform: rotate(-2.5deg);
-      position: relative;
+      display: inline-block; font-size: clamp(3.6rem, 11vw, 7.6rem); font-weight: 900;
+      letter-spacing: -0.04em; line-height: 0.92; color: var(--ink); transform: rotate(-2.5deg); position: relative;
     }
-
     .hero-title::after {
-      content: "BLOG";
-      position: absolute;
-      inset: 0;
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--ink);
-      transform: translate(10px, 6px);
-      z-index: -1;
-      opacity: 0.85;
+      content: "BLOG"; position: absolute; inset: 0; color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink); transform: translate(10px, 6px); z-index: -1; opacity: 0.85;
     }
-
     .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 18px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
     }
+    .time-pill { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-elevated); font-weight: 500; }
 
-    .time-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      font-weight: 500;
-    }
-
-    /* Crosshair markers */
-    .cross {
-      position: absolute;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
+    .cross { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--ink-muted); pointer-events: none; }
     .cross.tl { top: 6px; left: 0; }
     .cross.tr { top: 6px; right: 0; }
     .cross.bl { bottom: 6px; left: 0; }
     .cross.br { bottom: 6px; right: 0; }
 
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 420px;
-    }
-
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .search-box { position: relative; flex: 1 1 280px; max-width: 420px; }
     .search-box input {
-      width: 100%;
-      padding: 12px 18px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%; padding: 12px 18px; font-family: inherit; font-size: 0.92rem; color: var(--ink);
+      background: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: 999px;
+      outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .search-box input::placeholder { color: var(--ink-muted); }
+    .search-box input:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+    .post-count { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
 
-    .search-box input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-box input:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px var(--red-soft);
-    }
-
-    .post-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-    }
-
-    /* Blog Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    article.card {
+      background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--red);
-      box-shadow: var(--shadow);
+    article.card:hover { transform: translateY(-4px); border-color: var(--red); box-shadow: var(--shadow); }
+    .card-link {
+      display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+      text-decoration: none; color: inherit; padding: 26px;
     }
-
     .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--ink-muted);
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.05em;
     }
-
-    .tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--red-soft);
-      color: var(--red);
-      font-weight: 600;
-    }
-
-    .card h2 {
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-
+    .tag { padding: 4px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-weight: 600; }
+    .card h2 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 10px; }
+    .card p { font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 24px; }
     .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; padding-top: 14px;
+      border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 700; color: var(--ink);
     }
-
-    .card:hover .card-footer .read-cta {
-      color: var(--red);
-    }
-
-    .slug {
-      color: var(--ink-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 400;
-    }
+    .card:hover .read-cta { color: var(--red); }
+    .slug { color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 400; }
 
     .status-box {
-      grid-column: span 2;
-      text-align: center;
-      padding: 56px 24px;
-      color: var(--ink-muted);
-      background: var(--surface-elevated);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      font-size: 0.95rem;
+      grid-column: span 2; text-align: center; padding: 56px 24px; color: var(--ink-muted);
+      background: var(--surface-elevated); border: 1px dashed var(--border-strong); border-radius: var(--radius); font-size: 0.95rem;
     }
 
     footer {
-      margin-top: 72px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em;
     }
-
-    footer a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--red);
-    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--red); }
 
     @media (max-width: 780px) {
-      .nav-center {
-        display: none;
-      }
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      .status-box {
-        grid-column: span 1;
-      }
-      .hero-stripe {
-        height: 290px;
-      }
-      .hero-meta-row {
-        justify-content: center;
-        text-align: center;
-      }
+      .nav-center { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .status-box { grid-column: span 1; }
+      .hero-stripe { height: 290px; }
+      .hero-meta-row { justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -526,7 +287,7 @@
         <a href="/#automations" class="nav-link">Automations</a>
         <a href="/#channels" class="nav-link">Channels</a>
         <a href="/#projects" class="nav-link">Projects</a>
-        <a href="/blog/" class="nav-link active">Blog</a>
+        <a href="/blog/" class="nav-link active" aria-current="page">Blog</a>
         <a href="/#shell" class="nav-link">Shell</a>
       </div>
 
@@ -545,10 +306,10 @@
 
   <main class="container">
     <header class="hero">
-      <span class="cross tl">+</span>
-      <span class="cross tr">+</span>
-      <span class="cross bl">+</span>
-      <span class="cross br">+</span>
+      <span class="cross tl" aria-hidden="true">+</span>
+      <span class="cross tr" aria-hidden="true">+</span>
+      <span class="cross bl" aria-hidden="true">+</span>
+      <span class="cross br" aria-hidden="true">+</span>
 
       <div class="hero-top">
         <div class="hero-label">NOTES &amp;<br />BUILD LOGS</div>
@@ -572,19 +333,19 @@
 
     <section class="controls" aria-label="Search articles">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search articles..." aria-label="Search blog posts" />
+        <input type="search" id="searchInput" placeholder="Search articles..." aria-label="Search blog posts" />
       </div>
       <span class="post-count" id="postCount">Loading posts...</span>
     </section>
 
-    <section class="grid" id="blogGrid">
+    <section class="grid" id="blogGrid" aria-live="polite">
       <div class="status-box" id="statusBox">Loading articles...</div>
     </section>
 
     <footer>
       <span>© 2026 Chirag Rathi</span>
       <div>
-        <a href="/">Home</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a>
+        <a href="/">Home</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a> · <a href="/llms.txt">LLMs</a>
       </div>
     </footer>
   </main>
@@ -594,6 +355,7 @@
     const REPO_NAME = "chiragrathi-portfolio";
     const BRANCH = "main";
     const BLOG_FOLDER = "blog";
+    const SITE_ORIGIN = "https://chiragrathi.is-a.dev";
 
     const blogGrid = document.getElementById("blogGrid");
     const postCount = document.getElementById("postCount");
@@ -605,7 +367,6 @@
 
     let allPosts = [];
 
-    // Theme Toggle
     function updateThemeIcon(theme) {
       if (theme === "dark") {
         themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
@@ -614,18 +375,15 @@
       }
     }
 
-    const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
-    updateThemeIcon(initialTheme);
+    updateThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
 
     themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("theme", next);
       updateThemeIcon(next);
     });
 
-    // Ctrl+K / Search button focus
     focusSearchBtn.addEventListener("click", () => {
       searchInput.focus();
       searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -638,10 +396,8 @@
       }
     });
 
-    // Live IST Clock
     function updateClock() {
-      const now = new Date();
-      const istTime = now.toLocaleTimeString("en-IN", {
+      const istTime = new Date().toLocaleTimeString("en-IN", {
         timeZone: "Asia/Kolkata",
         hour: "2-digit",
         minute: "2-digit",
@@ -652,7 +408,6 @@
     updateClock();
     setInterval(updateClock, 30000);
 
-    // Blog Auto-Loader
     function slugToTitle(filename) {
       return filename
         .replace(/\.html$/i, "")
@@ -660,10 +415,16 @@
         .replace(/\b\w/g, (char) => char.toUpperCase());
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
     async function fetchPostMeta(file) {
       const url = `/blog/${file.name}`;
       let title = slugToTitle(file.name);
-      let description = "Read the full technical note and breakdown.";
+      let description = "Read the full technical note and breakdown by Chirag Rathi.";
       let category = "Article";
       let date = "";
 
@@ -683,11 +444,43 @@
           if (metaCat) category = metaCat;
           if (metaDate) date = metaDate;
         }
-      } catch (e) {
-        // Fallback to filename-based title
-      }
+      } catch (e) {}
 
-      return { name: file.name, url, title, description, category, date };
+      return { name: file.name, url, fullUrl: SITE_ORIGIN + url, title, description, category, date };
+    }
+
+    function injectDynamicBlogSchema(posts) {
+      const existing = document.getElementById("dynamic-blog-schema");
+      if (existing) existing.remove();
+
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Chirag Rathi Blog Articles",
+        "itemListElement": posts.map((post, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "item": {
+            "@type": "BlogPosting",
+            "headline": post.title,
+            "description": post.description,
+            "url": post.fullUrl,
+            "datePublished": post.date || undefined,
+            "author": {
+              "@type": "Person",
+              "name": "Chirag Rathi",
+              "url": SITE_ORIGIN + "/"
+            },
+            "articleSection": post.category
+          }
+        }))
+      };
+
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "dynamic-blog-schema";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
     }
 
     function renderPosts(posts) {
@@ -699,20 +492,22 @@
 
       postCount.textContent = `${posts.length} ${posts.length === 1 ? "POST" : "POSTS"}`;
       blogGrid.innerHTML = posts.map((post) => `
-        <a href="${post.url}" class="card">
-          <div>
-            <div class="card-meta">
-              <span class="tag">${post.category}</span>
-              ${post.date ? `<span>${post.date}</span>` : ""}
+        <article class="card">
+          <a href="${escapeHtml(post.url)}" class="card-link">
+            <div>
+              <div class="card-meta">
+                <span class="tag">${escapeHtml(post.category)}</span>
+                ${post.date ? `<time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>` : ""}
+              </div>
+              <h2>${escapeHtml(post.title)}</h2>
+              <p>${escapeHtml(post.description)}</p>
             </div>
-            <h2>${post.title}</h2>
-            <p>${post.description}</p>
-          </div>
-          <div class="card-footer">
-            <span class="read-cta">Read article →</span>
-            <span class="slug">/${post.name.replace(/\.html$/i, "")}</span>
-          </div>
-        </a>
+            <div class="card-footer">
+              <span class="read-cta">Read article →</span>
+              <span class="slug">/${escapeHtml(post.name.replace(/\.html$/i, ""))}</span>
+            </div>
+          </a>
+        </article>
       `).join("");
     }
 
@@ -730,6 +525,7 @@
         allPosts = await Promise.all(htmlFiles.map(fetchPostMeta));
         allPosts.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
         renderPosts(allPosts);
+        injectDynamicBlogSchema(allPosts);
       } catch (err) {
         blogGrid.innerHTML = `<div class="status-box">Unable to load articles right now. Please try again later.</div>`;
         postCount.textContent = "UNAVAILABLE";

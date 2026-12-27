@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chirag Rathi — Student Developer &amp; Automation Builder</title>
+  <meta name="description" content="Chirag Rathi — Class 10 student developer from Maharashtra building 24/7 Python automations, self-hosted Ollama workflows, and lightweight web apps." />
+  <meta property="og:title" content="Chirag Rathi — Developer &amp; Automation Builder" />
+  <meta property="og:description" content="Python, 24/7 VPS automation pipelines, self-hosted Ollama models, and open-source tools." />
+  <meta property="og:url" content="https://chiragrathi.is-a.dev" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 8-Point Spatial Grid */
+      --s-1: 8px;
+      --s-2: 16px;
+      --s-3: 24px;
+      --s-4: 32px;
+      --s-5: 40px;
+      --s-6: 48px;
+      --s-8: 64px;
+      --s-10: 80px;
+      --s-12: 96px;
+
+      /* Type Scale */
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-md: 1.125rem;
+      --text-lg: 1.25rem;
+      --text-xl: 1.75rem;
+      --text-hero: clamp(2.75rem, 6.2vw, 4.75rem);
+
+      /* Theme Tokens — Dark */
+      --bg: #050507;
+      --glass-1: rgba(18, 18, 24, 0.78);
+      --glass-2: rgba(25, 25, 34, 0.88);
+      --glass-nav: rgba(13, 13, 18, 0.82);
+      --glass-hi: rgba(255, 255, 255, 0.10);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.20);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --spot: rgba(56, 189, 248, 0.10);
+      --grid-dot: rgba(255, 255, 255, 0.075);
+      --term-bg: rgba(9, 9, 12, 0.94);
+      --term-bar: rgba(22, 22, 28, 0.96);
+      --btn-pri-bg: #f4f4f6;
+      --btn-pri-fg: #050507;
+      --shadow-glass: 0 10px 28px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-hi);
+      --shadow-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7f9;
+      --glass-1: rgba(255, 255, 255, 0.82);
+      --glass-2: rgba(255, 255, 255, 0.94);
+      --glass-nav: rgba(255, 255, 255, 0.85);
+      --glass-hi: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-hover: rgba(15, 23, 42, 0.18);
+      --text: #09090b;
+      --muted: #52525b;
+      --dim: #71717a;
+      --accent: #0284c7;
+      --green: #059669;
+      --purple: #7c3aed;
+      --spot: rgba(2, 132, 199, 0.08);
+      --grid-dot: rgba(15, 23, 42, 0.075);
+      --term-bg: #111115;
+      --term-bar: #18181f;
+      --btn-pri-bg: #09090b;
+      --btn-pri-fg: #ffffff;
+      --shadow-glass: 0 10px 26px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--glass-hi);
+      --shadow-hover: 0 16px 34px -14px rgba(15, 23, 42, 0.15), inset 0 1px 0 #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* GPU-Friendly Ambient Light */
+    .ambient {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(640px circle at 16% 8%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(580px circle at 86% 18%, rgba(167, 139, 250, 0.13), transparent 65%),
+        radial-gradient(520px circle at 50% 96%, rgba(52, 211, 153, 0.10), transparent 68%);
+    }
+    html[data-theme="light"] .ambient {
+      background:
+        radial-gradient(640px circle at 16% 8%, rgba(56, 189, 248, 0.18), transparent 65%),
+        radial-gradient(580px circle at 86% 18%, rgba(167, 139, 250, 0.15), transparent 65%),
+        radial-gradient(520px circle at 50% 96%, rgba(52, 211, 153, 0.12), transparent 68%);
+    }
+
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      transform: translateZ(0);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 32%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 32%, transparent 100%);
+    }
+
+    /* GPU-Composited Scroll Progress Bar */
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      background: linear-gradient(90deg, var(--accent), var(--purple), var(--green));
+    }
+
+    .skip-link {
+      position: fixed; top: -64px; left: var(--s-2); z-index: 300;
+      background: var(--btn-pri-bg); color: var(--btn-pri-fg);
+      padding: var(--s-1) var(--s-2); border-radius: 8px;
+      font-size: var(--text-sm); text-decoration: none;
+    }
+    .skip-link:focus { top: var(--s-2); }
+
+    .container {
+      width: 100%; max-width: 1080px; margin: 0 auto;
+      padding-left: var(--s-3); padding-right: var(--s-3);
+    }
+
+    /* Sticky Liquid Glass Pill Nav */
+    .nav-wrap {
+      position: sticky; top: var(--s-2); z-index: 60;
+      padding: 0 var(--s-3);
+      display: flex; justify-content: center;
+    }
+    nav {
+      position: relative;
+      display: inline-flex; justify-content: space-between; align-items: center;
+      gap: var(--s-2);
+      width: 100%; max-width: 1080px;
+      padding: 6px 6px 6px var(--s-2);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), var(--glass-nav);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      box-shadow:
+        0 12px 32px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+    html[data-theme="light"] nav {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+    }
+
+    .brand {
+      font-weight: 700; font-size: var(--text-sm); letter-spacing: -0.02em;
+      color: var(--text); text-decoration: none;
+      display: inline-flex; align-items: center; gap: var(--s-1);
+      padding: 6px 12px 6px 6px; border-radius: 999px; white-space: nowrap;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+    }
+    .brand span { color: var(--dim); font-weight: 500; }
+
+    .nav-links {
+      position: relative;
+      display: flex; align-items: center; gap: 2px;
+      padding: 4px; border-radius: 999px;
+      background: rgba(128, 128, 128, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav-pill {
+      position: absolute; top: 4px; bottom: 4px; left: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+      will-change: transform, width;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0;
+    }
+    html[data-theme="light"] .nav-pill {
+      background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.85));
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+    }
+    .nav-links a {
+      position: relative; z-index: 1;
+      color: var(--muted); text-decoration: none;
+      font-size: var(--text-sm); font-weight: 500;
+      padding: 6px 13px; border-radius: 999px;
+      transition: color 0.18s ease; white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(128, 128, 128, 0.12); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; font-size: var(--text-sm);
+      transition: color 0.18s, border-color 0.18s;
+      box-shadow: inset 0 1px 0 var(--glass-hi);
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-hover); }
+
+    .cmd-btn {
+      display: inline-flex; align-items: center; gap: var(--s-1);
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(128, 128, 128, 0.12); border: 1px solid var(--border);
+      color: var(--muted); font-size: var(--text-xs); cursor: pointer;
+      transition: color 0.18s, border-color 0.18s;
+      box-shadow: inset 0 1px 0 var(--glass-hi); white-space: nowrap;
+    }
+    .cmd-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 2px 6px; border-radius: 6px;
+      background: rgba(128, 128, 128, 0.16); color: var(--text);
+    }
+
+    /* Full-Bleed Hero */
+    .hero-bleed {
+      position: relative; width: 100%;
+      margin-top: calc(var(--s-6) * -1);
+      padding: calc(var(--s-12) + var(--s-6)) 0 var(--s-10);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-bleed::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), rgba(167, 139, 250, 0.35), transparent);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.65fr 1fr; gap: var(--s-4);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--s-1);
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--glass-1); border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-hi);
+      font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted);
+      margin-bottom: var(--s-3);
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    h1 {
+      font-size: var(--text-hero); font-weight: 800;
+      letter-spacing: -0.045em; line-height: 1.02;
+      margin-bottom: var(--s-2);
+    }
+    .hero-copy {
+      font-size: var(--text-md); color: var(--muted); max-width: 540px;
+      margin-bottom: var(--s-4); line-height: 1.62;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: var(--s-1);
+      padding: 10px var(--s-2); border-radius: 12px;
+      font-size: var(--text-sm); font-weight: 500;
+      text-decoration: none; border: 1px solid var(--border);
+      background: var(--glass-1); color: var(--text); cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-hi);
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+    .btn:hover {
+      border-color: var(--border-hover); background: var(--glass-2);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--btn-pri-bg); color: var(--btn-pri-fg);
+      border-color: var(--btn-pri-bg); font-weight: 600;
+      box-shadow: 0 8px 20px -8px rgba(56, 189, 248, 0.35);
+    }
+    .btn.primary:hover { opacity: 0.92; background: var(--btn-pri-bg); }
+
+    /* Smooth Layered Glass Cards */
+    .card {
+      position: relative; overflow: hidden;
+      contain: layout style;
+      background: var(--glass-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--s-3);
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-glass);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      opacity: 0; transition: opacity 0.25s ease;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%);
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover {
+      border-color: var(--border-hover);
+      background: var(--glass-2);
+      box-shadow: var(--shadow-hover);
+    }
+    .card.interactive { cursor: pointer; }
+    .card.interactive:hover { transform: translateY(-3px); }
+
+    .meta-card { border-radius: var(--radius-lg); padding: var(--s-3); gap: var(--s-2); }
+    .meta-title {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim);
+      padding-bottom: var(--s-1); border-bottom: 1px solid var(--border);
+    }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: var(--s-1); border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-k { color: var(--dim); }
+    .meta-v { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text); font-weight: 500; }
+
+    /* Marquee */
+    .marquee {
+      overflow: hidden; padding: var(--s-2) 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(128, 128, 128, 0.02);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex; width: max-content; gap: var(--s-5);
+      will-change: transform;
+      animation: scrollX 36s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .m-chip { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); white-space: nowrap; }
+    @keyframes scrollX { to { transform: translateX(-50%); } }
+
+    /* Main Content */
+    main { padding-top: var(--s-8); padding-bottom: var(--s-10); }
+    section { margin-bottom: var(--s-10); scroll-margin-top: var(--s-12); }
+
+    /* Currently Building Strip */
+    .now-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2);
+      margin-bottom: var(--s-8);
+    }
+    .now-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: var(--s-2); border-radius: var(--radius);
+      background: var(--glass-1); border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-hi);
+    }
+    .now-badge {
+      font-family: var(--font-mono); font-size: 11px; color: var(--green);
+      padding: 2px 7px; border-radius: 6px;
+      background: rgba(52, 211, 153, 0.10); border: 1px solid rgba(52, 211, 153, 0.25);
+      white-space: nowrap;
+    }
+    .now-text { font-size: var(--text-sm); color: var(--muted); line-height: 1.45; }
+    .now-text strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: var(--s-2); margin-bottom: var(--s-4); flex-wrap: wrap;
+      padding-bottom: var(--s-2); border-bottom: 1px solid var(--border);
+    }
+    .sec-kicker {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: var(--text-xl); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.2;
+    }
+    .sec-sub { font-size: var(--text-sm); color: var(--dim); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-2); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+
+    .card-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: var(--s-2); gap: var(--s-1);
+    }
+    .tag {
+      font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 6px;
+      background: rgba(128, 128, 128, 0.10); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.green { color: var(--green); border-color: rgba(52, 211, 153, 0.28); background: rgba(52, 211, 153, 0.09); }
+    .tag.blue { color: var(--accent); border-color: rgba(56, 189, 248, 0.28); background: rgba(56, 189, 248, 0.09); }
+    .tag.purple { color: var(--purple); border-color: rgba(167, 139, 250, 0.28); background: rgba(167, 139, 250, 0.09); }
+
+    .card h3 {
+      font-size: var(--text-lg); font-weight: 650;
+      letter-spacing: -0.02em; line-height: 1.25; margin-bottom: var(--s-1);
+    }
+    .card p { font-size: var(--text-sm); color: var(--muted); flex: 1; line-height: 1.6; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--s-2); }
+    .step {
+      font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 6px;
+      background: rgba(128, 128, 128, 0.10); border: 1px solid var(--border); color: var(--text);
+    }
+    .arrow { color: var(--dim); font-size: 11px; }
+
+    .card-foot {
+      margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: var(--text-xs); color: var(--dim); font-family: var(--font-mono);
+    }
+    .card-link {
+      color: var(--text); text-decoration: none; font-weight: 500;
+      font-family: var(--font-sans); font-size: var(--text-sm);
+    }
+    .card-link:hover { color: var(--accent); }
+
+    /* Fanned Channel Showcase Stage */
+    .showcase-stage {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: var(--s-6) var(--s-4) var(--s-4);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background:
+        radial-gradient(600px circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 65%),
+        radial-gradient(500px circle at 85% 75%, rgba(167, 139, 250, 0.16), transparent 65%),
+        linear-gradient(145deg, #0b0b12 0%, #07070c 100%);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      color: #f4f4f6;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: var(--s-4);
+      align-items: center;
+    }
+    .sc-headline {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      margin-bottom: var(--s-2);
+    }
+    .sc-headline .thin {
+      font-weight: 400;
+      font-style: italic;
+      opacity: 0.78;
+    }
+    .sc-arrow {
+      display: inline-block;
+      color: #38bdf8;
+      margin-left: 6px;
+      font-style: normal;
+      font-weight: 400;
+    }
+    .sc-desc {
+      font-size: var(--text-sm);
+      color: rgba(244, 244, 246, 0.74);
+      max-width: 400px;
+      min-height: 48px;
+      margin-bottom: var(--s-3);
+      line-height: 1.6;
+      transition: opacity 0.2s ease;
+    }
+    .sc-cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      flex-wrap: wrap;
+    }
+    .sc-btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #f4f4f6;
+      color: #050507;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .sc-btn-open:hover { transform: translateY(-1px); opacity: 0.92; }
+    .sc-handle {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: rgba(244, 244, 246, 0.62);
+    }
+
+    /* 3D Fanned Card Deck */
+    .card-deck {
+      position: relative;
+      height: 268px;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .ch-card {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 288px;
+      height: 184px;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transform-origin: left center;
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .ch-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.32) 0%, transparent 45%, rgba(0, 0, 0, 0.16) 100%);
+      pointer-events: none;
+    }
+    .ch-card[data-theme-card="cyan"]   { background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 55%, #0284c7 100%); color: #041e2c; }
+    .ch-card[data-theme-card="slate"]  { background: linear-gradient(135deg, #52525b 0%, #27272a 60%, #18181b 100%); color: #f4f4f5; }
+    .ch-card[data-theme-card="green"]  { background: linear-gradient(135deg, #4ade80 0%, #16a34a 58%, #15803d 100%); color: #052e16; }
+    .ch-card[data-theme-card="copper"] { background: linear-gradient(135deg, #fdba74 0%, #ea580c 60%, #9a3412 100%); color: #2a1004; }
+
+    /* Fan Positions */
+    .ch-card[data-pos="0"] { z-index: 4; transform: translate3d(0, -52%, 0) rotateZ(-1.5deg) scale(1); opacity: 1; }
+    .ch-card[data-pos="1"] { z-index: 3; transform: translate3d(74px, -49%, -30px) rotateZ(1.5deg) scale(0.95); opacity: 0.96; }
+    .ch-card[data-pos="2"] { z-index: 2; transform: translate3d(140px, -46%, -60px) rotateZ(4deg) scale(0.90); opacity: 0.90; }
+    .ch-card[data-pos="3"] { z-index: 1; transform: translate3d(198px, -43%, -90px) rotateZ(6.5deg) scale(0.85); opacity: 0.84; }
+
+    .ch-card[data-pos="0"]:hover { transform: translate3d(0, -55%, 10px) rotateZ(-1deg) scale(1.02); }
+    .ch-card[data-pos="1"]:hover { transform: translate3d(78px, -53%, -20px) rotateZ(1.5deg) scale(0.97); }
+    .ch-card[data-pos="2"]:hover { transform: translate3d(144px, -50%, -50px) rotateZ(4deg) scale(0.92); }
+    .ch-card[data-pos="3"]:hover { transform: translate3d(202px, -47%, -80px) rotateZ(6.5deg) scale(0.87); }
+
+    .ch-card-top {
+      position: relative; z-index: 1;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ch-chip {
+      width: 34px; height: 24px; border-radius: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background: linear-gradient(135deg, #fde68a, #ca8a04);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .ch-live-pill {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+      letter-spacing: 0.04em;
+    }
+    .ch-card-mid {
+      position: relative; z-index: 1;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .ch-card-name {
+      font-size: 1.2rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+    }
+    .ch-card-sub {
+      font-family: var(--font-mono); font-size: 11px; opacity: 0.82; margin-top: 4px;
+    }
+    .ch-card-wave { width: 20px; height: 20px; opacity: 0.72; }
+
+    /* Bottom Feature Bar */
+    .sc-features {
+      margin-top: var(--s-4);
+      padding-top: var(--s-3);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-2);
+    }
+    .sc-feat {
+      display: flex; align-items: center; gap: 10px;
+      font-size: var(--text-xs); color: rgba(255, 255, 255, 0.78);
+      font-weight: 500;
+    }
+    .sc-feat-ico {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13px; flex-shrink: 0;
+    }
+
+    /* Skeleton */
+    .skeleton {
+      height: 152px; border-radius: var(--radius);
+      background: linear-gradient(90deg, var(--glass-1) 25%, var(--glass-2) 50%, var(--glass-1) 75%);
+      background-size: 200% 100%; border: 1px solid var(--border);
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* Terminal */
+    .term-chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-2); }
+    .chip {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--glass-1); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: color 0.16s, border-color 0.16s, background 0.16s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-hover); background: var(--glass-2); }
+
+    .terminal {
+      background: var(--term-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-glass);
+      font-family: var(--font-mono); font-size: var(--text-sm); color: #e4e4e7;
+    }
+    .term-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px var(--s-2); background: var(--term-bar);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: var(--text-xs); color: #71717a;
+    }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #32323c; }
+    .term-body {
+      padding: var(--s-2); min-height: 176px; max-height: 300px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: var(--s-1);
+    }
+    .term-line { white-space: pre-wrap; word-break: break-word; color: #d4d4d8; }
+    .term-prompt-txt { color: #38bdf8; }
+    .term-cmd-txt { color: #34d399; }
+    .term-input-row {
+      display: flex; align-items: center; gap: var(--s-1); padding: 12px var(--s-2);
+      border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(13, 13, 17, 0.96);
+    }
+    #term-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #f4f4f5; font-family: inherit; font-size: var(--text-sm);
+    }
+
+    /* Connect CTA Card */
+    .connect-card {
+      border-radius: var(--radius-lg);
+      padding: var(--s-5) var(--s-4);
+      display: flex; justify-content: space-between; align-items: center; gap: var(--s-3);
+      flex-wrap: wrap;
+      background:
+        radial-gradient(420px circle at 10% 50%, rgba(56, 189, 248, 0.14), transparent 70%),
+        var(--glass-1);
+    }
+    .connect-card h3 { font-size: var(--text-xl); letter-spacing: -0.03em; margin-bottom: 6px; }
+    .connect-card p { color: var(--muted); max-width: 480px; font-size: var(--text-sm); }
+
+    /* Glass Modals */
+    .overlay {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: var(--s-3);
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px;
+      background: var(--glass-2);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: var(--s-3);
+      box-shadow: var(--shadow-hover);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: var(--s-2); margin-bottom: var(--s-2);
+    }
+    .modal-close {
+      background: rgba(128, 128, 128, 0.14); border: 1px solid var(--border);
+      color: var(--muted); width: 32px; height: 32px; border-radius: 8px;
+      cursor: pointer; font-size: 16px;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal p { font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--s-2); }
+    .modal-list { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--text-sm); }
+    .modal-list li { list-style: none; padding-left: var(--s-3); position: relative; }
+    .modal-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+    .cmd-input {
+      width: 100%; padding: 12px var(--s-2); margin-bottom: var(--s-1);
+      background: var(--glass-1); border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); font-size: var(--text-sm); outline: none;
+    }
+    .cmd-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .cmd-item {
+      display: flex; justify-content: space-between; padding: 10px 12px;
+      border-radius: 10px; cursor: pointer; font-size: var(--text-sm); color: var(--text);
+    }
+    .cmd-item:hover, .cmd-item.selected { background: rgba(128, 128, 128, 0.16); }
+    .cmd-item span { font-size: var(--text-xs); color: var(--dim); font-family: var(--font-mono); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: var(--s-3); right: var(--s-3); z-index: 250;
+      padding: 10px var(--s-2); border-radius: 12px; font-size: var(--text-sm); font-weight: 500;
+      background: var(--btn-pri-bg); color: var(--btn-pri-fg);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: var(--s-4) 0 var(--s-6);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: var(--s-2); font-size: var(--text-sm); color: var(--dim);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    .reveal {
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .now-strip, .showcase-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-bleed { padding: calc(var(--s-10) + var(--s-4)) 0 var(--s-8); }
+      .showcase-stage { padding: var(--s-4) var(--s-3) var(--s-3); }
+      .card-deck { height: 240px; margin-top: var(--s-2); }
+      .ch-card { width: 250px; height: 164px; }
+      .ch-card[data-pos="1"] { transform: translate3d(44px, -49%, -30px) rotateZ(2deg) scale(0.95); }
+      .ch-card[data-pos="2"] { transform: translate3d(84px, -46%, -60px) rotateZ(4deg) scale(0.90); }
+      .ch-card[data-pos="3"] { transform: translate3d(118px, -43%, -90px) rotateZ(6deg) scale(0.85); }
+      .sc-features { grid-template-columns: repeat(2, 1fr); }
+      .connect-card { padding: var(--s-3); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#automations" class="skip-link">Skip to content</a>
+
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+
+  <!-- Sticky Liquid Glass Pill Nav -->
+  <div class="nav-wrap">
+    <nav aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Chirag Rathi <span>• dev</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a href="#automations">Automations</a>
+        <a href="#channels">Channels</a>
+        <a href="#projects">Projects</a>
+        <a href="#repos">GitHub</a>
+        <a href="#shell">Shell</a>
+        <a href="#connect">Connect</a>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">☀</button>
+        <button class="cmd-btn" id="open-cmd" type="button" aria-label="Open command palette">
+          Jump <span class="kbd">Ctrl K</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- FULL-BLEED HERO -->
+  <header class="hero-bleed">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Maharashtra, India</span>
+          <span aria-hidden="true">/</span>
+          <span id="live-clock">--:-- IST</span>
+        </div>
+        <h1>Chirag Rathi</h1>
+        <p class="hero-copy">
+          Class 10 student developer focused on Python automation, self-hosted Ollama models on Ubuntu VPS, and clean, lightweight web apps that run reliably in the background.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://youtube.com/@buildwithchirag9?si=QdbBQPkzxlyWRuI9" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn" href="https://instagram.com/the.chiragrathi" target="_blank" rel="noopener">Instagram</a>
+          <button class="btn" id="copy-email" type="button">Copy Email</button>
+        </div>
+      </div>
+
+      <div class="card meta-card">
+        <div class="meta-title">System Snapshot</div>
+        <div class="meta-row"><span class="meta-k">Public Repos</span><span class="meta-v" id="stat-repos">—</span></div>
+        <div class="meta-row"><span class="meta-k">Followers</span><span class="meta-v" id="stat-followers">—</span></div>
+        <div class="meta-row"><span class="meta-k">Local LLM</span><span class="meta-v">Ollama (VPS)</span></div>
+        <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v" style="color: var(--green);">● Building 24/7</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TECH MARQUEE -->
+  <div class="marquee" aria-label="Technologies">
+    <div class="marquee-track">
+      <span class="m-chip">Python 3</span>
+      <span class="m-chip">Ollama (Self-Hosted)</span>
+      <span class="m-chip">Ubuntu Linux VPS</span>
+      <span class="m-chip">FFmpeg &amp; Pillow</span>
+      <span class="m-chip">FastAPI / Flask</span>
+      <span class="m-chip">HTML / CSS / JS</span>
+      <span class="m-chip">PHP Flat-File</span>
+      <span class="m-chip">GitHub Actions</span>
+      <span class="m-chip">Python 3</span>
+      <span class="m-chip">Ollama (Self-Hosted)</span>
+      <span class="m-chip">Ubuntu Linux VPS</span>
+      <span class="m-chip">FFmpeg &amp; Pillow</span>
+      <span class="m-chip">FastAPI / Flask</span>
+      <span class="m-chip">HTML / CSS / JS</span>
+      <span class="m-chip">PHP Flat-File</span>
+      <span class="m-chip">GitHub Actions</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- CURRENTLY BUILDING STRIP -->
+    <div class="now-strip reveal" aria-label="Currently building">
+      <div class="now-item">
+        <span class="now-badge">NOW</span>
+        <div class="now-text"><strong>VPS Video Clipper</strong>Automated multi-agent transcription &amp; FFmpeg cutting pipeline.</div>
+      </div>
+      <div class="now-item">
+        <span class="now-badge">24/7</span>
+        <div class="now-text"><strong>Ollama Local Inference</strong>Running background text &amp; routing tasks on Ubuntu VPS.</div>
+      </div>
+      <div class="now-item">
+        <span class="now-badge">OPEN</span>
+        <div class="now-text"><strong>Developer Tooling</strong>Lightweight Python CLIs and clean single-file web apps.</div>
+      </div>
+    </div>
+
+    <!-- 01. AUTOMATIONS -->
+    <section id="automations" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / PIPELINES</div>
+          <h2 class="sec-title">Automations &amp; Workflows</h2>
+          <p class="sec-sub">Click any card to inspect the pipeline architecture.</p>
+        </div>
+        <span class="tag green">Running on Ubuntu VPS</span>
+      </div>
+      <div class="grid-2">
+        <div class="card interactive" tabindex="0" role="button"
+             data-title="Ollama Local LLM on VPS"
+             data-desc="Self-hosted open-weight models running directly on my Ubuntu Linux VPS to power background text tasks without per-token cloud API costs."
+             data-points="Runs 24/7 as a local service for Python daemons|Handles summarization, classification, and structured JSON output|Zero per-request API cost for recurring background workflows">
+          <div class="card-top"><span class="tag green">Self-Hosted</span><span class="sec-sub">Ubuntu VPS</span></div>
+          <h3>Ollama Local LLM on VPS</h3>
+          <p>Private local inference hosted on Ubuntu VPS for background summaries, routing, and structured JSON tasks.</p>
+          <div class="flow"><span class="step">Python Daemon</span><span class="arrow">→</span><span class="step">Ollama (Local)</span><span class="arrow">→</span><span class="step">JSON Output</span></div>
+        </div>
+
+        <div class="card interactive" tabindex="0" role="button"
+             data-title="YouTube Shorts Pipeline"
+             data-desc="Automated end-to-end pipeline turning topic prompts into edited Hindi storytelling and tech Shorts ready for scheduled uploads."
+             data-points="Generates tight scripts and scene breakdowns|Synthesizes voiceover via Voice API and visuals via Video Gen API|Stitches, captions, and exports 9:16 video using FFmpeg">
+          <div class="card-top"><span class="tag blue">Content Engine</span><span class="sec-sub">Automated</span></div>
+          <h3>YouTube Shorts Pipeline</h3>
+          <p>Prompt-to-video pipeline rendering vertical Shorts with automated scripts, voiceovers, and FFmpeg assembly.</p>
+          <div class="flow"><span class="step">Script AI</span><span class="arrow">→</span><span class="step">Voice API</span><span class="arrow">→</span><span class="step">Video Gen API</span><span class="arrow">→</span><span class="step">FFmpeg</span></div>
+        </div>
+
+        <div class="card interactive" tabindex="0" role="button"
+             data-title="Instagram Reels Autopilot"
+             data-desc="Scheduled pipeline that prepares minimalist music reels with synced Hinglish lyrics and queues daily Instagram slots."
+             data-points="Fetches audio and extracts high-retention hook segments|Renders clean black-background typography via Pillow + FFmpeg|Schedules daily publishing slots through an IG scheduling API">
+          <div class="card-top"><span class="tag purple">Social Bot</span><span class="sec-sub">Scheduled</span></div>
+          <h3>Instagram Reels Autopilot</h3>
+          <p>Minimalist vertical reel generator extracting audio hooks, rendering synced lyrics, and scheduling daily slots.</p>
+          <div class="flow"><span class="step">Audio Fetch</span><span class="arrow">→</span><span class="step">Lyrics AI</span><span class="arrow">→</span><span class="step">FFmpeg</span><span class="arrow">→</span><span class="step">Schedule API</span></div>
+        </div>
+
+        <div class="card interactive" tabindex="0" role="button"
+             data-title="GitHub &amp; OSS Autopilot"
+             data-desc="Lightweight background workers on the VPS that monitor open-source activity and run scheduled repo maintenance scripts."
+             data-points="Watches repositories and logs daily status updates|Runs lightweight local analysis before pushing updates|Built with pure Python and clean flat-file state tracking">
+          <div class="card-top"><span class="tag">Dev Ops</span><span class="sec-sub">24/7 Daemons</span></div>
+          <h3>GitHub &amp; OSS Autopilot</h3>
+          <p>Background Python workers tracking open-source issues, automating repo chores, and maintaining logs on VPS.</p>
+          <div class="flow"><span class="step">Issue Watcher</span><span class="arrow">→</span><span class="step">Local Check</span><span class="arrow">→</span><span class="step">GitHub API</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. AUTOMATED YOUTUBE CHANNELS (FAN CARD SHOWCASE) -->
+    <section id="channels" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / OUTPUT</div>
+          <h2 class="sec-title">Automated Channel Showcase</h2>
+          <p class="sec-sub">Click any fanned card to bring it forward and inspect the channel.</p>
+        </div>
+        <span class="tag blue">4 Channels</span>
+      </div>
+
+      <div class="showcase-stage">
+        <div class="showcase-grid">
+          <div>
+            <h3 class="sc-headline">
+              <span class="thin">run</span> CHANNELS<br />
+              <span class="thin">with</span> PYTHON <span class="thin">or</span><br />
+              FFMPEG <span class="sc-arrow" aria-hidden="true">→</span>
+            </h3>
+            <p class="sc-desc" id="sc-desc">
+              Automated vertical Shorts channel running on scheduled VPS rendering, voiceover, and FFmpeg assembly workflows.
+            </p>
+            <div class="sc-cta-row">
+              <a class="sc-btn-open" id="sc-link" href="https://youtube.com/@vyron-x6z?si=7awdd5CFWY96ocE5" target="_blank" rel="noopener">
+                Open Vyron ↗
+              </a>
+              <span class="sc-handle" id="sc-handle">@vyron-x6z</span>
+            </div>
+          </div>
+
+          <div class="card-deck" id="card-deck" aria-label="Automated YouTube channels deck">
+            <div class="ch-card" role="button" tabindex="0" data-theme-card="cyan" data-pos="0"
+                 data-name="Vyron" data-handle="@vyron-x6z"
+                 data-url="https://youtube.com/@vyron-x6z?si=7awdd5CFWY96ocE5"
+                 data-desc="Automated vertical Shorts channel running on scheduled VPS rendering, voiceover, and FFmpeg assembly workflows.">
+              <div class="ch-card-top">
+                <div class="ch-chip" aria-hidden="true"></div>
+                <span class="ch-live-pill">● LIVE</span>
+              </div>
+              <div class="ch-card-mid">
+                <div>
+                  <div class="ch-card-name">Vyron</div>
+                  <div class="ch-card-sub">Shorts Automation</div>
+                </div>
+                <svg class="ch-card-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+              </div>
+            </div>
+
+            <div class="ch-card" role="button" tabindex="0" data-theme-card="slate" data-pos="1"
+                 data-name="KissaVault" data-handle="@KissaVault-h9q"
+                 data-url="https://www.youtube.com/@KissaVault-h9q"
+                 data-desc="Automated Hindi storytelling Shorts powered by AI scripting, voice synthesis, and scheduled FFmpeg daemons.">
+              <div class="ch-card-top">
+                <div class="ch-chip" aria-hidden="true"></div>
+                <span class="ch-live-pill">● LIVE</span>
+              </div>
+              <div class="ch-card-mid">
+                <div>
+                  <div class="ch-card-name">KissaVault</div>
+                  <div class="ch-card-sub">Hindi Storytelling</div>
+                </div>
+                <svg class="ch-card-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+            </div>
+
+            <div class="ch-card" role="button" tabindex="0" data-theme-card="green" data-pos="2"
+                 data-name="SnapStudy With AI" data-handle="@snapstudy-with-ai"
+                 data-url="https://www.youtube.com/@snapstudy-with-ai"
+                 data-desc="AI-assisted educational Shorts turning study concepts into quick, clear vertical explainers.">
+              <div class="ch-card-top">
+                <div class="ch-chip" aria-hidden="true"></div>
+                <span class="ch-live-pill">● LIVE</span>
+              </div>
+              <div class="ch-card-mid">
+                <div>
+                  <div class="ch-card-name">SnapStudy With AI</div>
+                  <div class="ch-card-sub">EdTech Shorts</div>
+                </div>
+                <svg class="ch-card-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+            </div>
+
+            <div class="ch-card" role="button" tabindex="0" data-theme-card="copper" data-pos="3"
+                 data-name="TechMind AI" data-handle="@buildwithchirag9"
+                 data-url="https://youtube.com/@buildwithchirag9?si=QdbBQPkzxlyWRuI9"
+                 data-desc="Fast-paced tech news and developer Shorts highlighting automation, AI tooling, and Python builds.">
+              <div class="ch-card-top">
+                <div class="ch-chip" aria-hidden="true"></div>
+                <span class="ch-live-pill">● LIVE</span>
+              </div>
+              <div class="ch-card-mid">
+                <div>
+                  <div class="ch-card-name">TechMind AI</div>
+                  <div class="ch-card-sub">Tech News &amp; AI</div>
+                </div>
+                <svg class="ch-card-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-features">
+          <div class="sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚙</span>24/7 VPS Rendering</div>
+          <div class="sc-feat"><span class="sc-feat-ico" aria-hidden="true">🎙</span>AI Script &amp; Voiceover</div>
+          <div class="sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚡</span>FFmpeg Auto-Captions</div>
+          <div class="sc-feat"><span class="sc-feat-ico" aria-hidden="true">📅</span>Scheduled Uploads</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SELECTED PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 / BUILDS</div>
+          <h2 class="sec-title">Selected Projects</h2>
+          <p class="sec-sub">Open-source utilities, hackathon builds, and micro-SaaS experiments.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top"><span class="tag blue">Hackathon</span></div>
+          <h3>MedExplaiN AI</h3>
+          <p>Medical document analyzer built to simplify complex lab reports into clear, readable summaries.</p>
+          <div class="card-foot">
+            <span>Python / AI</span>
+            <a class="card-link" href="https://github.com/reactionboy415-collab/MedExplaiN" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag green">CLI</span></div>
+          <h3>file-organizer-cli</h3>
+          <p>Modular Python command-line utility that automatically sorts cluttered directories by file type.</p>
+          <div class="card-foot">
+            <span>Open Source</span>
+            <a class="card-link" href="https://github.com/reactionboy415-collab/file-organizer-cli" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag purple">Web Apps</span></div>
+          <h3>ReelsScope &amp; Zyvora</h3>
+          <p>Fast single-file and flat-file micro-SaaS prototypes deployed across Vercel and lightweight hosts.</p>
+          <div class="card-foot">
+            <span>Micro-SaaS</span>
+            <a class="card-link" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">Explore →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. LIVE GITHUB -->
+    <section id="repos" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 / OPEN SOURCE</div>
+          <h2 class="sec-title">Latest GitHub Activity</h2>
+          <p class="sec-sub" id="repos-status">Syncing live…</p>
+        </div>
+      </div>
+      <div class="grid-2" id="live-repos">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <!-- 05. INTERACTIVE SHELL -->
+    <section id="shell" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 / TERMINAL</div>
+          <h2 class="sec-title">Interactive Shell</h2>
+          <p class="sec-sub">Supports <code>Tab</code> autocomplete and <code>↑/↓</code> command history.</p>
+        </div>
+      </div>
+      <div class="term-chips">
+        <button class="chip" data-cmd="help" type="button">help</button>
+        <button class="chip" data-cmd="whoami" type="button">whoami</button>
+        <button class="chip" data-cmd="automations" type="button">automations</button>
+        <button class="chip" data-cmd="channels" type="button">channels</button>
+        <button class="chip" data-cmd="ollama" type="button">ollama</button>
+        <button class="chip" data-cmd="projects" type="button">projects</button>
+        <button class="chip" data-cmd="theme" type="button">theme</button>
+        <button class="chip" data-cmd="clear" type="button">clear</button>
+      </div>
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px;">chiragrathi@is-a-dev:~</span></div>
+          <span>zsh</span>
+        </div>
+        <div class="term-body" id="term-body" aria-live="polite">
+          <div class="term-line">Welcome to <span class="term-prompt-txt">chiragrathi.is-a.dev</span>. Type <span class="term-cmd-txt">help</span> or click a chip above.</div>
+        </div>
+        <div class="term-input-row">
+          <span class="term-prompt-txt">guest@chiragrathi:~$</span>
+          <input id="term-input" type="text" placeholder="Type a command (Tab to autocomplete)..." autocomplete="off" aria-label="Terminal input" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CONNECT -->
+    <section id="connect" class="reveal">
+      <div class="card connect-card">
+        <div>
+          <div class="sec-kicker">06 / CONNECT</div>
+          <h3>Let’s build something useful.</h3>
+          <p>Open to collaborating on Python automation scripts, lightweight web tools, and open-source developer utilities.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:developer9301@gmail.com">Send Email</a>
+          <button class="btn" id="copy-email-2" type="button">Copy Address</button>
+          <a class="btn" href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Chirag Rathi • chiragrathi.is-a.dev</span>
+      <div style="display:flex; gap:16px;">
+        <a href="mailto:developer9301@gmail.com">developer9301@gmail.com</a>
+        <a href="#top" id="back-top">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INSPECTOR MODAL -->
+  <div class="overlay" id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title" style="font-size:1.25rem;">Title</h3>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">×</button>
+      </div>
+      <p id="modal-desc"></p>
+      <ul class="modal-list" id="modal-list"></ul>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal">
+      <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to section, channel, or action..." autocomplete="off" />
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GH_USER = "reactionboy415-collab";
+    const CACHE_KEY = "chirag_gh_cache_v1";
+    const CACHE_TTL = 10 * 60 * 1000;
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    const themeBtn = document.getElementById("theme-toggle");
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("chirag_theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀" : "☾";
+    }
+    setTheme(localStorage.getItem("chirag_theme") || "dark");
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+      showToast(`Switched to ${next} mode`);
+    }
+    themeBtn.addEventListener("click", toggleTheme);
+
+    function updateClock() {
+      const ist = new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true });
+      document.getElementById("live-clock").textContent = `${ist.toUpperCase()} IST`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // GPU-Composited Scroll Progress Bar (rAF throttled)
+    const progressEl = document.getElementById("progress");
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const d = document.documentElement;
+        const max = Math.max(1, d.scrollHeight - d.clientHeight);
+        progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, d.scrollTop / max))})`;
+        ticking = false;
+      });
+    }, { passive: true });
+
+    document.getElementById("back-top").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Reveal animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Subtle Card Mouse Spotlight (desktop only)
+    if (window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
+    }
+
+    // Fanned Channel Deck Interactive Logic
+    const chCards = [...document.querySelectorAll("#card-deck .ch-card")];
+    const scDesc = document.getElementById("sc-desc");
+    const scLink = document.getElementById("sc-link");
+    const scHandle = document.getElementById("sc-handle");
+
+    function selectChannel(activeIdx) {
+      const n = chCards.length;
+      chCards.forEach((card, i) => {
+        const pos = (i - activeIdx + n) % n;
+        card.dataset.pos = String(pos);
+      });
+      const active = chCards[activeIdx];
+      scDesc.textContent = active.dataset.desc;
+      scLink.href = active.dataset.url;
+      scLink.textContent = `Open ${active.dataset.name} ↗`;
+      scHandle.textContent = active.dataset.handle;
+    }
+
+    chCards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        if (card.dataset.pos === "0") {
+          window.open(card.dataset.url, "_blank", "noopener");
+        } else {
+          selectChannel(idx);
+        }
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+
+    function copyEmail() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("developer9301@gmail.com").then(() => showToast("Email copied to clipboard")).catch(() => showToast("developer9301@gmail.com"));
+      } else {
+        showToast("developer9301@gmail.com");
+      }
+    }
+    document.getElementById("copy-email").addEventListener("click", copyEmail);
+    document.getElementById("copy-email-2").addEventListener("click", copyEmail);
+
+    const detailOverlay = document.getElementById("detail-overlay");
+    function openDetail(card) {
+      document.getElementById("modal-title").textContent = card.dataset.title;
+      document.getElementById("modal-desc").textContent = card.dataset.desc;
+      document.getElementById("modal-list").innerHTML = card.dataset.points.split("|").map(p => `<li>${p}</li>`).join("");
+      detailOverlay.classList.add("open");
+    }
+    document.querySelectorAll(".card.interactive").forEach(card => {
+      card.addEventListener("click", () => openDetail(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(card); }
+      });
+    });
+    document.getElementById("modal-close").addEventListener("click", () => detailOverlay.classList.remove("open"));
+    detailOverlay.addEventListener("click", (e) => { if (e.target === detailOverlay) detailOverlay.classList.remove("open"); });
+
+    const cmdOverlay = document.getElementById("cmd-overlay");
+    const cmdInput = document.getElementById("cmd-input");
+    const cmdList = document.getElementById("cmd-list");
+    let cmdIdx = 0;
+    let currentFiltered = [];
+    const items = [
+      { label: "Automations & Workflows", hint: "01 / Section", run: () => location.hash = "#automations" },
+      { label: "Automated Channel Showcase", hint: "02 / Section", run: () => location.hash = "#channels" },
+      { label: "Selected Projects", hint: "03 / Section", run: () => location.hash = "#projects" },
+      { label: "Latest GitHub Activity", hint: "04 / Section", run: () => location.hash = "#repos" },
+      { label: "Interactive Shell", hint: "05 / Section", run: () => location.hash = "#shell" },
+      { label: "Connect & Contact", hint: "06 / Section", run: () => location.hash = "#connect" },
+      { label: "Toggle Dark / Light Theme", hint: "Action", run: toggleTheme },
+      { label: "Copy Email Address", hint: "Action", run: copyEmail },
+      { label: "Vyron — YouTube Shorts", hint: "Channel", run: () => window.open("https://youtube.com/@vyron-x6z?si=7awdd5CFWY96ocE5", "_blank") },
+      { label: "KissaVault — Hindi Stories", hint: "Channel", run: () => window.open("https://www.youtube.com/@KissaVault-h9q", "_blank") },
+      { label: "SnapStudy With AI", hint: "Channel", run: () => window.open("https://www.youtube.com/@snapstudy-with-ai", "_blank") },
+      { label: "GitHub Profile", hint: "External", run: () => window.open("https://github.com/reactionboy415-collab", "_blank") }
+    ];
+    function renderCmd(q = "") {
+      currentFiltered = items.filter(i => i.label.toLowerCase().includes(q.toLowerCase()));
+      cmdIdx = 0;
+      cmdList.innerHTML = currentFiltered.map((i, idx) =>
+        `<div class="cmd-item ${idx === 0 ? "selected" : ""}" data-i="${idx}">${i.label}<span>${i.hint}</span></div>`
+      ).join("") || `<div class="cmd-item" style="color:var(--dim)">No results</div>`;
+      cmdList.querySelectorAll(".cmd-item[data-i]").forEach(el => {
+        el.addEventListener("click", () => {
+          currentFiltered[Number(el.dataset.i)].run();
+          cmdOverlay.classList.remove("open");
+        });
+      });
+    }
+    const openCmd = () => { cmdOverlay.classList.add("open"); cmdInput.value = ""; renderCmd(); setTimeout(() => cmdInput.focus(), 20); };
+    document.getElementById("open-cmd").addEventListener("click", openCmd);
+    cmdOverlay.addEventListener("click", (e) => { if (e.target === cmdOverlay) cmdOverlay.classList.remove("open"); });
+    cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
+    cmdInput.addEventListener("keydown", (e) => {
+      if (!currentFiltered.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % currentFiltered.length; }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + currentFiltered.length) % currentFiltered.length; }
+      else if (e.key === "Enter") { e.preventDefault(); currentFiltered[cmdIdx].run(); cmdOverlay.classList.remove("open"); return; }
+      else return;
+      cmdList.querySelectorAll(".cmd-item[data-i]").forEach((el, i) => el.classList.toggle("selected", i === cmdIdx));
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        cmdOverlay.classList.contains("open") ? cmdOverlay.classList.remove("open") : openCmd();
+      } else if (e.key === "Escape") {
+        cmdOverlay.classList.remove("open");
+        detailOverlay.classList.remove("open");
+      }
+    });
+
+    function renderGH(user, repos, label) {
+      document.getElementById("stat-repos").textContent = user.public_repos ?? "—";
+      document.getElementById("stat-followers").textContent = user.followers ?? "—";
+      document.getElementById("repos-status").textContent = label;
+      document.getElementById("live-repos").innerHTML = repos.map(repo => `
+        <div class="card">
+          <div class="card-top"><h3>${repo.name}</h3><span class="tag">${repo.language || "Repo"}</span></div>
+          <p>${repo.description || "Open-source project by Chirag Rathi."}</p>
+          <div class="card-foot">
+            <a class="card-link" href="${repo.html_url}" target="_blank" rel="noopener">View Repo →</a>
+            ${repo.stargazers_count ? `<span>★ ${repo.stargazers_count}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+    async function loadGH() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && Date.now() - cached.ts < CACHE_TTL) {
+          renderGH(cached.user, cached.repos, "Live from GitHub (cached)");
+          return;
+        }
+      } catch {}
+      try {
+        const [u, r] = await Promise.all([
+          fetch(`https://api.github.com/users/${GH_USER}`),
+          fetch(`https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=4`)
+        ]);
+        if (u.ok && r.ok) {
+          const user = await u.json();
+          const repos = await r.json();
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), user, repos })); } catch {}
+          renderGH(user, repos, "Live from GitHub API");
+        } else {
+          document.getElementById("repos-status").textContent = "GitHub rate-limited — view directly on GitHub";
+          document.getElementById("live-repos").innerHTML = `<div class="card"><p>Check latest repositories on <a class="card-link" href="https://github.com/${GH_USER}" target="_blank" rel="noopener">github.com/${GH_USER} →</a></p></div>`;
+        }
+      } catch {
+        document.getElementById("repos-status").textContent = "Offline fallback";
+        document.getElementById("live-repos").innerHTML = "";
+      }
+    }
+    loadGH();
+
+    const termBody = document.getElementById("term-body");
+    const termInput = document.getElementById("term-input");
+    const history = [];
+    let hIdx = 0;
+    const cmds = {
+      help: "Commands: whoami, automations, channels, ollama, projects, theme, clear",
+      whoami: "Chirag Rathi — Class 10 student from Maharashtra, India. Building Python automations, self-hosted Ollama workflows & lightweight web apps.",
+      automations: "1) YT Shorts Pipeline (Script -> Voice API -> Video Gen API -> FFmpeg)  2) IG Reels Autopilot  3) GitHub & OSS Watcher",
+      channels: "Vyron: youtube.com/@vyron-x6z | KissaVault: youtube.com/@KissaVault-h9q | SnapStudy With AI: youtube.com/@snapstudy-with-ai",
+      ollama: "Self-hosted Ollama running on Ubuntu VPS for private local LLM inference & background script routing.",
+      projects: "MedExplaiN AI, file-organizer-cli, ReelsScope, Zyvora AI, Scrapeintel"
+    };
+    const cmdNames = [...Object.keys(cmds), "theme", "clear"];
+
+    function pushLine(text, html = false) {
+      const div = document.createElement("div");
+      div.className = "term-line";
+      if (html) div.innerHTML = text; else div.textContent = text;
+      termBody.appendChild(div);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+    function exec(raw) {
+      const c = raw.toLowerCase();
+      history.push(raw);
+      hIdx = history.length;
+      pushLine(`<span class="term-prompt-txt">guest@chiragrathi:~$</span> <span class="term-cmd-txt">${raw}</span>`, true);
+      if (c === "clear") { termBody.innerHTML = ""; return; }
+      if (c === "theme") { toggleTheme(); pushLine("Theme toggled."); return; }
+      pushLine(cmds[c] || `Command not found: ${c}. Type 'help'.`);
+    }
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const v = termInput.value.trim();
+        termInput.value = "";
+        if (v) exec(v);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (hIdx > 0) { hIdx--; termInput.value = history[hIdx]; }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (hIdx < history.length - 1) { hIdx++; termInput.value = history[hIdx]; }
+        else { hIdx = history.length; termInput.value = ""; }
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        const q = termInput.value.trim().toLowerCase();
+        const match = cmdNames.find(name => name.startsWith(q));
+        if (match) termInput.value = match;
+      }
+    });
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => { exec(chip.dataset.cmd); termInput.focus(); });
+    });
+
+    // Liquid Nav Pill Tracking
+    const navLinksWrap = document.getElementById("nav-links");
+    const navPill = document.getElementById("nav-pill");
+    const navAnchors = [...navLinksWrap.querySelectorAll("a")];
+    let activeAnchor = navAnchors[0];
+
+    function movePill(el) {
+      if (!el || !navLinksWrap.offsetParent) return;
+      const wrapRect = navLinksWrap.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      navPill.style.width = `${elRect.width}px`;
+      navPill.style.transform = `translateX(${elRect.left - wrapRect.left - 4}px)`;
+      navPill.style.opacity = "1";
+    }
+    function setActive(el) {
+      activeAnchor = el;
+      navAnchors.forEach(a => a.classList.toggle("active", a === el));
+      movePill(el);
+    }
+
+    navAnchors.forEach(a => {
+      a.addEventListener("mouseenter", () => movePill(a));
+      a.addEventListener("click", () => setActive(a));
+    });
+    navLinksWrap.addEventListener("mouseleave", () => movePill(activeAnchor));
+
+    const secObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const match = navAnchors.find(a => a.getAttribute("href") === `#${entry.target.id}`);
+          if (match) setActive(match);
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => secObserver.observe(s));
+
+    window.addEventListener("resize", () => movePill(activeAnchor), { passive: true });
+    requestAnimationFrame(() => setActive(activeAnchor));
+  </script>
+</body>
+</html>

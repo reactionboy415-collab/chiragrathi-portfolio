@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How I Built FloraCare AI for CrackleHacks 2026 Using Google Gemini Vision API — Chirag Rathi</title>
+  <meta name="description" content="Complete build log of FloraCare AI (floracare-ai-alpha.vercel.app) for CrackleHacks 2026 on Devpost: why I used the Google Gemini API instead of training a custom ML model, vision API integration, load balancing, and SEO/AI indexing." />
+  <meta name="category" content="AI &amp; Hackathon" />
+  <meta name="date" content="2026-12-29" />
+  <meta name="author" content="Chirag Rathi" />
+  <meta name="keywords" content="FloraCare AI, CrackleHacks 2026, Devpost hackathon project, plant disease diagnosis AI, Google Gemini Vision API, API vs custom model training, Vercel AI app, Chirag Rathi" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://chiragrathi.is-a.dev/blog/floracare-ai-cracklehacks-build-log.html" />
+  <link rel="alternate" type="text/plain" href="https://chiragrathi.is-a.dev/llms.txt" title="LLMs Context" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:site_name" content="Chirag Rathi" />
+  <meta property="og:title" content="How I Built FloraCare AI for CrackleHacks 2026 (Gemini Vision API)" />
+  <meta property="og:description" content="Build log of FloraCare AI: diagnosing plant diseases from leaf photos or symptoms using Google's API instead of training a custom model." />
+  <meta property="og:url" content="https://chiragrathi.is-a.dev/blog/floracare-ai-cracklehacks-build-log.html" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:author" content="Chirag Rathi" />
+  <meta property="article:section" content="AI &amp; Hackathon" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How I Built FloraCare AI for CrackleHacks 2026" />
+  <meta name="twitter:description" content="Why I chose Google's Gemini Vision API over training a custom plant disease model — plus live app & Devpost links." />
+
+  <!-- Rich E-E-A-T + GEO + AEO Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://chiragrathi.is-a.dev/#person",
+        "name": "Chirag Rathi",
+        "url": "https://chiragrathi.is-a.dev/",
+        "jobTitle": "Student Developer & Automation Builder",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/reactionboy415-collab",
+          "https://chiragrathi.is-a.dev/"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://chiragrathi.is-a.dev/blog/floracare-ai-cracklehacks-build-log.html#article",
+        "headline": "How I Built FloraCare AI for CrackleHacks 2026 Using Google Gemini Vision API",
+        "description": "Technical build log covering FloraCare AI's architecture, CrackleHacks 2026 hackathon submission on Devpost, Google API integration vs custom model training, load balancing, and Vercel deployment.",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "inLanguage": "en",
+        "author": { "@id": "https://chiragrathi.is-a.dev/#person" },
+        "publisher": { "@id": "https://chiragrathi.is-a.dev/#person" },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://chiragrathi.is-a.dev/blog/floracare-ai-cracklehacks-build-log.html"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "FloraCare AI",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "url": "https://floracare-ai-alpha.vercel.app/",
+        "description": "Upload a leaf photo or tap symptoms to diagnose plant diseases and get practical care guidance powered by Google's Vision AI API.",
+        "author": { "@id": "https://chiragrathi.is-a.dev/#person" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://chiragrathi.is-a.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://chiragrathi.is-a.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "FloraCare AI Build Log", "item": "https://chiragrathi.is-a.dev/blog/floracare-ai-cracklehacks-build-log.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is FloraCare AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FloraCare AI is a free web application built for CrackleHacks 2026 that lets users upload a leaf photo or tap visible plant symptoms to diagnose common plant diseases and receive actionable care steps. It is live at https://floracare-ai-alpha.vercel.app/ and listed on Devpost at https://devpost.com/software/floracare-ai-5ieskg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did FloraCare AI use Google's API instead of training a custom machine learning model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Training a custom CNN or vision model from scratch requires large labeled datasets, GPU compute, and days of tuning—difficult inside a 10-day hackathon window (December 20–30, 2026). Using Google's multimodal Vision API enables instant zero-shot image understanding, natural language care explanations, and lightweight serverless deployment on Vercel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which hackathon was FloraCare AI built for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FloraCare AI was built for CrackleHacks 2026, a global online student hackathon on Devpost running from December 20 to December 30, 2026, centered around plant-related creative projects."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #efeee9;
+      --surface: #f7f6f2;
+      --surface-elevated: #ffffff;
+      --ink: #0f0f0f;
+      --ink-muted: #5a5955;
+      --border: rgba(15, 15, 15, 0.14);
+      --border-strong: rgba(15, 15, 15, 0.28);
+      --red: #df4a34;
+      --red-soft: rgba(223, 74, 52, 0.1);
+      --nav-bg: rgba(247, 246, 242, 0.88);
+      --pill-active-bg: #0f0f0f;
+      --pill-active-ink: #f7f6f2;
+      --code-bg: #161614;
+      --code-ink: #f2f1ec;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e0e0d;
+      --surface: #161614;
+      --surface-elevated: #1c1c1a;
+      --ink: #f2f1ec;
+      --ink-muted: #9e9c95;
+      --border: rgba(242, 241, 236, 0.14);
+      --border-strong: rgba(242, 241, 236, 0.28);
+      --red: #eb5b45;
+      --red-soft: rgba(235, 91, 69, 0.14);
+      --nav-bg: rgba(22, 22, 20, 0.86);
+      --pill-active-bg: #f2f1ec;
+      --pill-active-ink: #0e0e0d;
+      --code-bg: #090908;
+      --code-ink: #f2f1ec;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
+    body { min-height: 100vh; line-height: 1.72; padding-bottom: 80px; overflow-x: hidden; }
+
+    .nav-wrap { position: sticky; top: 16px; z-index: 50; padding: 0 20px; margin-bottom: 36px; }
+    nav {
+      max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 10px 8px 18px; background: var(--nav-bg);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow);
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
+      font-weight: 800; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+    .nav-center {
+      display: flex; align-items: center; gap: 4px; padding: 4px;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface-elevated);
+    }
+    .nav-link {
+      text-decoration: none; color: var(--ink-muted); font-size: 0.84rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 999px; transition: all 0.18s ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { background: var(--pill-active-bg); color: var(--pill-active-ink); font-weight: 600; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--ink); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; transition: all 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+
+    .article-shell { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink-muted); text-decoration: none; margin-bottom: 24px;
+    }
+    .back-link:hover { color: var(--red); }
+
+    .article-header { margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .meta-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 16px;
+    }
+    .tag { padding: 4px 11px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-weight: 600; }
+
+    h1 { font-size: clamp(2rem, 4.8vw, 3.1rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 18px; }
+    .lead { font-size: 1.12rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 24px; }
+
+    .showcase-card {
+      background: var(--surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: 24px; margin: 28px 0 36px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 18px; box-shadow: var(--shadow);
+    }
+    .showcase-info h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .showcase-info p { font-size: 0.9rem; color: var(--ink-muted); margin: 0; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.86rem; font-weight: 700; text-decoration: none;
+      transition: transform 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--red); color: #ffffff; }
+    .btn-secondary { background: var(--pill-active-bg); color: var(--pill-active-ink); }
+
+    .prose h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 44px 0 14px; line-height: 1.25; }
+    .prose h3 { font-size: 1.18rem; font-weight: 700; margin: 26px 0 10px; }
+    .prose p { margin-bottom: 18px; font-size: 1.02rem; }
+    .prose ul, .prose ol { margin: 0 0 20px 22px; }
+    .prose li { margin-bottom: 8px; font-size: 1rem; }
+    .prose a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+    .table-wrap { overflow-x: auto; margin: 24px 0 28px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-elevated); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); background: var(--surface); }
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      background: var(--surface-elevated); border-left: 4px solid var(--red);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 18px 22px; border-radius: 0 14px 14px 0; margin: 26px 0; font-size: 0.96rem;
+    }
+    .callout-title {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); margin-bottom: 6px;
+    }
+
+    pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 20px 22px;
+      border-radius: 14px; overflow-x: auto; margin: 20px 0 24px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.6;
+      border: 1px solid var(--border);
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+      background: var(--surface-elevated); padding: 2px 6px; border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    pre code { background: none; padding: 0; border: none; font-size: inherit; }
+
+    .faq-item {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 22px; margin-bottom: 14px;
+    }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
+
+    .related-section { margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .related-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--red); font-weight: 700; margin-bottom: 14px; display: block;
+    }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .related-card {
+      display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: inherit;
+      background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .related-card:hover { transform: translateY(-3px); border-color: var(--red); }
+    .related-card h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .related-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 12px; }
+    .related-card span { font-size: 0.82rem; font-weight: 700; color: var(--red); }
+
+    .author-box {
+      margin-top: 40px; padding: 24px; background: var(--surface-elevated);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .author-box h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+    .author-box p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); max-width: 520px; }
+
+    footer {
+      max-width: 820px; margin: 56px auto 0; padding: 24px 24px 0;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--ink-muted); text-transform: uppercase;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--red); }
+
+    @media (max-width: 720px) {
+      .nav-center { display: none; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav aria-label="Primary Navigation">
+      <a href="/" class="nav-brand">
+        <span class="status-dot"></span>
+        CHIRAG RATHI
+      </a>
+      <div class="nav-center">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog/" class="nav-link active">Blog</a>
+        <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark/light theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <main class="article-shell">
+    <a href="/blog/" class="back-link">← Back to all articles</a>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="tag">AI &amp; Hackathon</span>
+          <time datetime="2026-12-29">Dec 29, 2026</time>
+          <span>7 min read</span>
+          <span>By Chirag Rathi</span>
+        </div>
+        <h1>How I Built FloraCare AI for CrackleHacks 2026 Using Google Gemini Vision API</h1>
+        <p class="lead">
+          Inside <strong>FloraCare AI</strong> — a web app that lets anyone upload a leaf photo or tap symptoms to diagnose plant diseases and get practical care steps. Here is why I skipped training a custom ML model and used Google's API instead, how the hackathon submission came together, and how the app is built for speed and AI search discovery.
+        </p>
+
+        <div class="showcase-card">
+          <div class="showcase-info">
+            <h3>Try FloraCare AI &amp; View Devpost</h3>
+            <p>Live Vercel deployment and official CrackleHacks 2026 hackathon submission.</p>
+          </div>
+          <div class="btn-group">
+            <a href="https://floracare-ai-alpha.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live App ↗</a>
+            <a href="https://devpost.com/software/floracare-ai-5ieskg" target="_blank" rel="noopener" class="btn btn-secondary">Devpost Entry</a>
+          </div>
+        </div>
+      </header>
+
+      <h2>The Hackathon Context: CrackleHacks 2026</h2>
+      <p>
+        I built FloraCare AI for <strong>CrackleHacks 2026</strong>, a global online student hackathon on Devpost running from December 20 to December 30, 2026, with a creative <strong>plants</strong> theme. With judging balanced evenly across Creativity &amp; Innovation (25%), Technical Implementation (25%), Impact &amp; Sustainability (25%), and Design &amp; Presentation (25%), I wanted to ship something genuinely useful, fast to try in a browser, and grounded in a real everyday problem.
+      </p>
+      <p>
+        Many plant owners, home gardeners, and farmers notice yellowing leaves, brown spots, or wilting—and either guess wrong or scroll through confusing forums. <strong>FloraCare AI</strong> solves that with two simple inputs: upload a leaf photo or tap visible symptoms to get a calm, structured breakdown of likely causes and next-step care advice.
+      </p>
+
+      <h2>Why I Used Google's Vision API Instead of Training My Own Model</h2>
+      <p>
+        When building a plant disease detector, the classic instinct is to download a dataset and train a custom CNN (like ResNet or MobileNet). For a 10-day hackathon on a zero-budget stack, I intentionally chose <strong>Google's multimodal Vision API</strong> instead:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th>Custom Trained ML Model</th>
+              <th>Google Vision API (FloraCare AI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dataset &amp; Training Time</strong></td>
+              <td>Needs thousands of labeled images, GPU runtime, and days of tuning</td>
+              <td>Zero training required — works out of the box on real-world leaf photos</td>
+            </tr>
+            <tr>
+              <td><strong>Output Quality</strong></td>
+              <td>Usually returns only a class label + confidence score</td>
+              <td>Returns likely issue, severity hints, prevention steps, and care advice</td>
+            </tr>
+            <tr>
+              <td><strong>Hosting Footprint</strong></td>
+              <td>Heavy PyTorch / TensorFlow weights slow down free serverless hosts</td>
+              <td>Tiny API call — deploys cleanly and quickly on Vercel</td>
+            </tr>
+            <tr>
+              <td><strong>Symptom-Only Fallback</strong></td>
+              <td>Requires a completely separate classifier or rule engine</td>
+              <td>Handles both image uploads and tapped text symptoms in one prompt flow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Engineering Lesson</div>
+        Reusing battle-tested patterns from my earlier vision work (<code>SnapExplaiN-Ai</code>) meant I spent my hackathon time improving <strong>UX, prompt reliability, load balancing, and SEO/AI discoverability</strong> instead of fighting GPU memory limits.
+      </div>
+
+      <h2>Architecture &amp; API Integration</h2>
+      <p>
+        FloraCare AI runs on a lightweight web architecture hosted on Vercel (<a href="https://floracare-ai-alpha.vercel.app/" target="_blank" rel="noopener">floracare-ai-alpha.vercel.app</a>). The core flow works in three steps:
+      </p>
+      <ol>
+        <li><strong>Client Input &amp; Image Handling:</strong> Users either upload a leaf photo (or test with sample plant images in <code>public/test/</code>) or tap symptom chips describing spots, curling, discoloration, or pests.</li>
+        <li><strong>Structured Vision API Request:</strong> The backend encodes the image to base64 and sends it with a structured system prompt to Google's multimodal API, asking for a clear, non-alarmist breakdown (likely condition, reasoning, immediate care steps, and prevention).</li>
+        <li><strong>Load Balancing &amp; Clean UI Response:</strong> Basic request balancing prevents bottlenecks when multiple testers hit the demo simultaneously, returning crisp cards optimized for mobile and desktop screens.</li>
+      </ol>
+
+      <pre><code>// Simplified pattern for sending a leaf photo + symptoms to Google's Vision API
+const payload = {
+  contents: [
+    {
+      parts: [
+        {
+          text:
+            "Analyze this plant leaf photo (and/or listed symptoms). " +
+            "Return: 1) Likely issue, 2) Key visual clues, " +
+            "3) Immediate care steps, 4) Prevention tips."
+        },
+        {
+          inlineData: {
+            mimeType: "image/jpeg",
+            data: base64LeafImage
+          }
+        }
+      ]
+    }
+  ]
+};</code></pre>
+
+      <h2>Built for Google Search &amp; AI Assistants (SEO / GEO / LLMs)</h2>
+      <p>
+        One extra detail I prioritized for FloraCare AI was making sure both traditional search engines and AI assistants (ChatGPT, Gemini, Perplexity) can accurately understand what the app does:
+      </p>
+      <ul>
+        <li>Added clean <strong><code>sitemap.xml</code></strong>, <strong><code>robots.txt</code></strong>, and <strong><code>llms.txt</code></strong> files directly at the root so AI crawlers can read a concise summary and key links without guessing.</li>
+        <li>Wrote clear semantic HTML and descriptive metadata around real plant-care queries (leaf photo diagnosis, symptom checker, plant care guidance).</li>
+        <li>Published both the live app (<a href="https://floracare-ai-alpha.vercel.app/" target="_blank" rel="noopener">floracare-ai-alpha.vercel.app</a>) and the official <a href="https://devpost.com/software/floracare-ai-5ieskg" target="_blank" rel="noopener">Devpost submission</a> so external references reinforce trust and E-E-A-T.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>What is FloraCare AI?</h3>
+        <p>FloraCare AI is a free web app built for CrackleHacks 2026 where you can upload a leaf photo or tap symptoms to diagnose plant diseases and get practical care steps. Try it at <a href="https://floracare-ai-alpha.vercel.app/" target="_blank" rel="noopener">floracare-ai-alpha.vercel.app</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why use Google's API instead of training a custom plant disease model?</h3>
+        <p>Using Google's multimodal Vision API eliminates dataset collection and GPU training overhead, works immediately on varied real-world leaf photos, supports symptom-only text inputs, and deploys with zero heavy ML binaries on Vercel.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where can I view the hackathon submission?</h3>
+        <p>The official CrackleHacks 2026 submission is live on Devpost at <a href="https://devpost.com/software/floracare-ai-5ieskg" target="_blank" rel="noopener">devpost.com/software/floracare-ai-5ieskg</a>.</p>
+      </div>
+
+      <section class="related-section" aria-label="Continue reading">
+        <span class="related-label">Continue Reading</span>
+        <div class="related-grid">
+          <a href="/blog/medexplain-ai-working.html" class="related-card">
+            <div>
+              <h4>How I Built MedExplaiN AI</h4>
+              <p>Open-source medical report explainer powered by FastAPI and Gemini REST API.</p>
+            </div>
+            <span>Read article →</span>
+          </a>
+          <a href="/blog/zero-budget-developer-stack-2027.html" class="related-card">
+            <div>
+              <h4>Zero-Budget Developer Stack 2027</h4>
+              <p>Complete free stack: GitHub Pages + is-a.dev, Vercel, FastAPI, VPS + Ollama.</p>
+            </div>
+            <span>Read article →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="author-box" aria-label="About the author">
+        <div>
+          <h3>Chirag Rathi</h3>
+          <p>Student developer &amp; automation builder from Maharashtra, India. Sharing real build logs on Python, AI APIs, self-hosted Ollama VPS setups, and hackathon projects.</p>
+        </div>
+        <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener" class="btn btn-secondary">Follow on GitHub</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 Chirag Rathi</span>
+    <div>
+      <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">LLMs</a>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function updateThemeIcon(theme) {
+      if (theme === "dark") {
+        themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+      } else {
+        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    updateThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      updateThemeIcon(next);
+    });
+  </script>
+</body>
+</html>

@@ -66,7 +66,7 @@
       --shadow-hover: 0 34px 62px -18px rgba(0, 0, 0, 0.82);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-sans);
@@ -1028,7 +1028,7 @@
     <footer>
       <span>© 2026 Chirag Rathi • chiragrathi.is-a.dev</span>
       <div style="display:flex; gap:18px;">
-        <a href="mailto:developer9301@gmail.com">developer9301@gmail.com</a>
+        <a href="mailto:contact@chiragrathi.is-a.dev">contact@chiragrathi.is-a.dev</a>
         <a href="#top" id="back-top">Back to top ↑</a>
       </div>
     </footer>
@@ -1159,9 +1159,9 @@
     // Copy Email
     function copyEmail() {
       if (navigator.clipboard) {
-        navigator.clipboard.writeText("developer9301@gmail.com").then(() => showToast("Email copied")).catch(() => showToast("developer9301@gmail.com"));
+        navigator.clipboard.writeText("contact@chiragrathi.is-a.dev").then(() => showToast("Email copied")).catch(() => showToast("contact@chiragrathi.is-a.dev"));
       } else {
-        showToast("developer9301@gmail.com");
+        showToast("contact@chiragrathi.is-a.dev");
       }
     }
     document.getElementById("copy-email").addEventListener("click", copyEmail);
